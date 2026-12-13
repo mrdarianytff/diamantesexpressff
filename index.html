@@ -4,6 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Diamantes Express FF | Tienda Oficial de Recargas</title>
+    <!-- PWA y soporte de íconos para Android / iOS -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0a0c16">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Diamantes Express">
+    <link rel="apple-touch-icon" href="icon.jpg">
     <!-- FontAwesome para íconos interactivos -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Fuentes modernas de Google -->
@@ -80,6 +87,137 @@
             color: var(--text-muted);
             font-size: 0.95rem;
             margin-top: 5px;
+        }
+
+        /* Botón pequeño Instalar Aplicación */
+        .install-app-bar {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 18px;
+        }
+
+        .btn-install-app {
+            background: linear-gradient(135deg, rgba(0, 240, 255, 0.16), rgba(255, 0, 127, 0.16));
+            border: 1px solid var(--primary);
+            color: #fff;
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            box-shadow: 0 0 12px rgba(0, 240, 255, 0.25);
+            transition: 0.25s ease;
+        }
+
+        .btn-install-app:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 0 18px rgba(0, 240, 255, 0.45);
+        }
+
+        .btn-install-app i {
+            color: var(--accent);
+        }
+
+        /* Modal Guía iPhone / Instrucciones */
+        .install-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 7, 15, 0.82);
+            backdrop-filter: blur(6px);
+            z-index: 999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .install-modal-backdrop.show {
+            display: flex;
+        }
+
+        .install-modal-card {
+            width: 100%;
+            max-width: 410px;
+            background: #12172a;
+            border: 1px solid var(--primary);
+            border-radius: 18px;
+            padding: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.65);
+            color: #fff;
+        }
+
+        .install-modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .install-modal-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.95rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .install-modal-close {
+            background: rgba(255, 255, 255, 0.08);
+            border: none;
+            color: #fff;
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .install-steps-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            font-size: 0.84rem;
+            color: #e2e8f0;
+            line-height: 1.45;
+            margin-bottom: 12px;
+        }
+
+        .install-steps-list li {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            padding: 10px 12px;
+        }
+
+        .install-tip-box {
+            background: rgba(255, 230, 0, 0.09);
+            border: 1px dashed rgba(255, 230, 0, 0.45);
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-size: 0.78rem;
+            color: #fef08a;
+            line-height: 1.4;
+            margin-bottom: 14px;
+        }
+
+        .btn-modal-ok {
+            width: 100%;
+            background: linear-gradient(90deg, var(--primary), #38bdf8);
+            color: #0a0c16;
+            border: none;
+            padding: 10px;
+            border-radius: 10px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 800;
+            cursor: pointer;
         }
 
         .container {
@@ -625,6 +763,36 @@
 
     <main class="container">
 
+        <!-- Botón pequeño Instalar Aplicación -->
+        <div class="install-app-bar" id="installAppBar">
+            <button type="button" class="btn-install-app" id="btnInstallApp" onclick="handleInstallClick()">
+                <i class="fa-solid fa-download"></i>
+                <span>Instalar Aplicación</span>
+            </button>
+        </div>
+
+        <!-- Modal de ayuda para iPhone (Safari) y otros navegadores -->
+        <div class="install-modal-backdrop" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
+            <div class="install-modal-card">
+                <div class="install-modal-header">
+                    <h3 class="install-modal-title" id="installModalTitle">
+                        <i class="fa-brands fa-apple"></i>
+                        <span id="installModalHeading">Instalar en iPhone (Safari)</span>
+                    </h3>
+                    <button type="button" class="install-modal-close" onclick="closeInstallModal()" aria-label="Cerrar">✕</button>
+                </div>
+                <ul class="install-steps-list" id="installModalSteps">
+                    <li><b>1.</b> Toca el botón <b>Compartir</b> (el cuadrado con la flecha hacia arriba <i class="fa-solid fa-arrow-up-from-bracket"></i>) en Safari.</li>
+                    <li><b>2.</b> Desliza hacia abajo en el menú y toca <b>Agregar a inicio</b>.</li>
+                    <li><b>3.</b> Confirma tocando <b>Agregar</b> arriba a la derecha para ver <b>Diamantes Express</b> en tu pantalla.</li>
+                </ul>
+                <div class="install-tip-box" id="installModalTip">
+                    💡 <b>¿Abriste el enlace desde WhatsApp, TikTok o Instagram?</b> Toca los tres puntos (<b>•••</b>) o el ícono del navegador para abrir en <b>Safari</b> primero; ahí siempre aparece <b>Agregar a inicio</b>.
+                </div>
+                <button type="button" class="btn-modal-ok" onclick="closeInstallModal()">Entendido</button>
+            </div>
+        </div>
+
         <!-- CARRUSEL DINÁMICO MULTI-ANUNCIO COMPACTO -->
         <div id="dynamicCarouselWrapper" class="carousel-container-wrapper" style="display: none;">
             <div style="font-family: 'Orbitron', sans-serif; font-size: 0.85rem; color: var(--primary); margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">
@@ -933,6 +1101,88 @@
         let currentCalcMode = 'money';
         let cart = {};
         let ultimaCombinacionCalculada = null;
+        let deferredInstallPrompt = null;
+
+        function isIosDevice() {
+            return /iphone|ipad|ipod/i.test(window.navigator.userAgent);
+        }
+
+        function isRunningStandalone() {
+            return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+        }
+
+        function updateInstallButtonVisibility() {
+            const bar = document.getElementById('installAppBar');
+            if (bar && isRunningStandalone()) {
+                bar.style.display = 'none';
+            }
+        }
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+        });
+
+        window.addEventListener('appinstalled', () => {
+            deferredInstallPrompt = null;
+            updateInstallButtonVisibility();
+        });
+
+        function openInstallModal(mode) {
+            const modal = document.getElementById('installModal');
+            const heading = document.getElementById('installModalHeading');
+            const steps = document.getElementById('installModalSteps');
+            const tip = document.getElementById('installModalTip');
+
+            if (mode === 'android_fallback') {
+                heading.innerHTML = 'Instalar Diamantes Express';
+                steps.innerHTML = `
+                    <li><b>1.</b> Toca el menú de los tres puntos (<b>⋮</b>) arriba o abajo en tu navegador.</li>
+                    <li><b>2.</b> Selecciona <b>Instalar aplicación</b> o <b>Agregar a la pantalla principal</b>.</li>
+                    <li><b>3.</b> Confirma para tener el ícono de <b>Diamantes Express</b> en tu inicio.</li>
+                `;
+                tip.innerHTML = `💡 <b>Tip:</b> Si abriste el enlace desde otra app, prueba abrirlo directamente en <b>Chrome</b> para que salga la opción de instalar más rápido.`;
+            } else {
+                heading.innerHTML = 'Instalar en iPhone (Safari)';
+                steps.innerHTML = `
+                    <li><b>1.</b> Toca el botón <b>Compartir</b> (el cuadrado con la flecha hacia arriba <i class="fa-solid fa-arrow-up-from-bracket"></i>) en Safari.</li>
+                    <li><b>2.</b> Desliza hacia abajo en el menú y toca <b>Agregar a inicio</b>.</li>
+                    <li><b>3.</b> Confirma tocando <b>Agregar</b> arriba a la derecha para ver <b>Diamantes Express</b> en tu pantalla.</li>
+                `;
+                tip.innerHTML = `💡 <b>¿Abriste el enlace desde WhatsApp, TikTok o Instagram?</b> Toca los tres puntos (<b>•••</b>) o el ícono del navegador para abrir en <b>Safari</b> primero; ahí siempre aparece <b>Agregar a inicio</b>.`;
+            }
+
+            if (modal) modal.classList.add('show');
+        }
+
+        function closeInstallModal() {
+            const modal = document.getElementById('installModal');
+            if (modal) modal.classList.remove('show');
+        }
+
+        async function handleInstallClick() {
+            if (isIosDevice()) {
+                openInstallModal('ios');
+                return;
+            }
+
+            if (deferredInstallPrompt) {
+                deferredInstallPrompt.prompt();
+                await deferredInstallPrompt.userChoice;
+                deferredInstallPrompt = null;
+                return;
+            }
+
+            openInstallModal('android_fallback');
+        }
+
+        function registerServiceWorker() {
+            if ('serviceWorker' in navigator) {
+                window.addEventListener('load', () => {
+                    navigator.serviceWorker.register('./sw.js').catch(() => {});
+                });
+            }
+        }
 
         function registrarVisita() {
             try {
@@ -942,8 +1192,11 @@
             } catch (error) {}
         }
 
+        registerServiceWorker();
+
         window.addEventListener('DOMContentLoaded', () => {
             registrarVisita();
+            updateInstallButtonVisibility();
 
             const savedImages = JSON.parse(localStorage.getItem('diamantes_game_covers')) || {};
             if (savedImages.ff) document.getElementById('img-cover-ff').src = savedImages.ff;
