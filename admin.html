@@ -68,7 +68,6 @@
             padding: 22px; margin-bottom: 20px; backdrop-filter: blur(12px); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
         }
 
-        /* ACORDEÓN DE PORTADAS */
         .accordion-card {
             background: linear-gradient(135deg, rgba(22, 27, 46, 0.9), rgba(10, 12, 22, 0.95));
             border: 1px solid rgba(0, 240, 255, 0.4);
@@ -165,6 +164,26 @@
         }
         .btn-delete:hover { background: var(--secondary); color: #fff; }
 
+        .status-pill {
+            padding: 6px 10px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .status-pill.active {
+            background: rgba(37, 211, 102, 0.18);
+            border-color: #25D366;
+            color: #25D366;
+        }
+        .status-pill.paused {
+            background: rgba(255, 107, 107, 0.18);
+            border-color: #ff6b6b;
+            color: #ff6b6b;
+        }
+
         .alert-success {
             background: rgba(37, 211, 102, 0.2); border: 1px solid #25D366; color: #25D366; padding: 10px; border-radius: 8px; text-align: center; margin-bottom: 15px; display: none; font-weight: 600; font-size: 0.85rem;
         }
@@ -174,7 +193,6 @@
 </head>
 <body>
 
-    <!-- PANTALLA DE CONTRASEÑA -->
     <div id="auth-screen">
         <div class="auth-card">
             <div class="auth-icon"><i class="fa-solid fa-lock"></i></div>
@@ -197,7 +215,6 @@
 
         <div id="alertSuccess" class="alert-success">¡Cambios guardados con éxito! ✅</div>
 
-        <!-- TARJETA DE VISITAS TOTALES -->
         <div style="background: linear-gradient(135deg, #1f2937, #111827); border: 1px solid #374151; border-radius: 18px; padding: 18px 22px; color: white; margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 10px 30px rgba(0,0,0,0.4);">
             <div>
                 <p style="margin: 0; font-size: 0.8rem; color: #9ca3af; text-transform: uppercase; font-weight: bold; letter-spacing: 0.5px;">👁️ Visitas Totales a la Web</p>
@@ -208,15 +225,13 @@
             </div>
         </div>
 
-        <!-- MENÚ PLEGABLE: GESTIÓN DE PORTADAS DE LOS JUEGOS CON SELECTOR DE GALERÍA -->
         <div class="accordion-card" id="coversAccordionCard">
-            <button class="accordion-toggle-btn" onclick="togglePortadasMenu()">
+            <button type="button" class="accordion-toggle-btn" onclick="togglePortadasMenu()">
                 <span><i class="fa-solid fa-image" style="margin-right: 6px;"></i> Administrar Portadas de Juegos (Oculto)</span>
                 <i class="fa-solid fa-chevron-down" id="coversChevron"></i>
             </button>
             
             <div class="accordion-body">
-                <!-- Free Fire -->
                 <div class="form-group">
                     <label>Portada para Free Fire (Galería):</label>
                     <input type="file" id="file-ff" accept="image/*" class="form-control" onchange="cargarPortadaGaleria(event, 'ff')">
@@ -225,7 +240,6 @@
                     </div>
                 </div>
 
-                <!-- Blood Strike -->
                 <div class="form-group" style="margin-top: 15px;">
                     <label>Portada para Blood Strike (Galería):</label>
                     <input type="file" id="file-bs" accept="image/*" class="form-control" onchange="cargarPortadaGaleria(event, 'bs')">
@@ -234,7 +248,6 @@
                     </div>
                 </div>
 
-                <!-- Mobile Legends -->
                 <div class="form-group" style="margin-top: 15px;">
                     <label>Portada para Mobile Legends (Galería):</label>
                     <input type="file" id="file-ml" accept="image/*" class="form-control" onchange="cargarPortadaGaleria(event, 'ml')">
@@ -249,7 +262,69 @@
             </div>
         </div>
 
-        <!-- SECCIÓN 2: ANUNCIOS DEL CARRUSEL -->
+        <div class="accordion-card" id="pricesAccordionCard">
+            <button type="button" class="accordion-toggle-btn" onclick="togglePreciosMenu()">
+                <span><i class="fa-solid fa-tags" style="margin-right: 6px;"></i> Precios y Estado de Servidores (Oculto)</span>
+                <i class="fa-solid fa-chevron-down" id="pricesChevron"></i>
+            </button>
+
+            <div class="accordion-body">
+                <div style="margin-bottom: 14px;">
+                    <label style="font-size: 0.8rem; font-weight: 700; color: var(--accent); display: block; margin-bottom: 8px;">
+                        🛠️ Estado de Juegos / Servidores:
+                    </label>
+                    <div class="admin-item" style="padding: 8px 12px; margin-bottom: 6px;">
+                        <span style="font-size: 0.82rem; font-weight: 600;">🇺🇸 ML Servidor EE.UU</span>
+                        <button type="button" class="status-pill paused" id="toggle-ml-usa" onclick="toggleServerStatus('ml-usa')">En mantenimiento</button>
+                    </div>
+                    <div class="admin-item" style="padding: 8px 12px; margin-bottom: 6px;">
+                        <span style="font-size: 0.82rem; font-weight: 600;">🌍 ML Servidor General</span>
+                        <button type="button" class="status-pill active" id="toggle-ml-gen" onclick="toggleServerStatus('ml-gen')">Activo</button>
+                    </div>
+                    <div class="admin-item" style="padding: 8px 12px; margin-bottom: 6px;">
+                        <span style="font-size: 0.82rem; font-weight: 600;">🔥 Free Fire</span>
+                        <button type="button" class="status-pill active" id="toggle-ff" onclick="toggleServerStatus('ff')">Activo</button>
+                    </div>
+                    <div class="admin-item" style="padding: 8px 12px; margin-bottom: 6px;">
+                        <span style="font-size: 0.82rem; font-weight: 600;">🔫 Blood Strike</span>
+                        <button type="button" class="status-pill active" id="toggle-bs" onclick="toggleServerStatus('bs')">Activo</button>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div class="form-group">
+                        <label for="price-game-select">Juego:</label>
+                        <select id="price-game-select" class="form-control" onchange="renderPriceEditor()">
+                            <option value="ff">Free Fire</option>
+                            <option value="bs">Blood Strike</option>
+                            <option value="ml-gen">Mobile Legends (General)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="price-pay-select">Método:</label>
+                        <select id="price-pay-select" class="form-control" onchange="renderPriceEditor()">
+                            <option value="saldo">Saldo Móvil</option>
+                            <option value="tarjeta">Tarjeta CUP</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="price-editor-list"></div>
+
+                <button type="button" class="btn-action" onclick="guardarPreciosYEstado()">
+                    <i class="fa-solid fa-floppy-disk"></i> Guardar Precios y Estado
+                </button>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px;">
+                    <button type="button" class="btn-tool" style="width: 100%;" onclick="exportarPreciosJSON()">
+                        <i class="fa-solid fa-copy"></i> Copiar JSON
+                    </button>
+                    <button type="button" class="btn-delete" style="width: 100%;" onclick="resetPreciosDefecto()">
+                        <i class="fa-solid fa-rotate-left"></i> Restaurar
+                    </button>
+                </div>
+            </div>
+        </div>
+
         <section class="section-card">
             <div class="section-header" id="form-section-title">
                 <i class="fa-solid fa-circle-plus"></i>
@@ -301,7 +376,41 @@
 
     <script>
         const ADMIN_PASSWORD = "darian090827ff"; 
-        let tempCovers = {}; // Objeto temporal para guardar las portadas antes de pulsar guardar
+        let tempCovers = {};
+
+        const PRICES_STORAGE_KEY = 'diamantes_custom_prices';
+        const STATUS_STORAGE_KEY = 'diamantes_server_status';
+
+        const DEFAULT_PRICES = {
+            ff: {
+                saldo: [250, 500, 750, 1250, 2500, 5000, 750, 3250],
+                tarjeta: [1000, 2000, 3000, 5000, 10000, 20000, 3000, 13000]
+            },
+            bs: {
+                saldo: [260, 780, 1300, 2600, 5200, 1070, 2430, 275, 540],
+                tarjeta: [1100, 3300, 5550, 11150, 22250, 4450, 10050, 1100, 2200]
+            },
+            'ml-gen': {
+                saldo: [270, 420, 840, 1255, 3970, 7910, 550],
+                tarjeta: [1200, 1890, 3785, 5645, 17900, 35660, 2470]
+            }
+        };
+
+        const PRICE_LABELS = {
+            ff: ['110 Diamantes', '220 Diamantes', '341 Diamantes', '572 Diamantes', '1166 Diamantes', '2398 Diamantes', 'Membresía Semanal', 'Membresía Mensual'],
+            bs: ['105 Oro', '320 Oro', '540 Oro', '1100 Oro', '2260 Oro', 'Strike Pass Elite', 'Strike Pass Prem.', 'Bolsa Suerte', 'Pase Aumento Nivel'],
+            'ml-gen': ['55 Diamantes', '86 Diamantes', '172 Diamantes', '257 Diamantes', '706 Diamantes', '1412 Diamantes', 'Pase Semanal General']
+        };
+
+        const DEFAULT_STATUS = {
+            ff: true,
+            bs: true,
+            'ml-gen': true,
+            'ml-usa': false
+        };
+
+        let tempPrices = null;
+        let tempStatus = null;
 
         function cargarVisitasAdmin() {
             try {
@@ -320,15 +429,97 @@
             const card = document.getElementById('coversAccordionCard');
             const chevron = document.getElementById('coversChevron');
             card.classList.toggle('open');
-            if (card.classList.contains('open')) {
-                chevron.className = "fa-solid fa-chevron-up";
+            chevron.className = card.classList.contains('open') ? "fa-solid fa-chevron-up" : "fa-solid fa-chevron-down";
+        }
+
+        function togglePreciosMenu() {
+            const card = document.getElementById('pricesAccordionCard');
+            const chevron = document.getElementById('pricesChevron');
+            card.classList.toggle('open');
+            chevron.className = card.classList.contains('open') ? "fa-solid fa-chevron-up" : "fa-solid fa-chevron-down";
+        }
+
+        function initPricesAndStatus() {
+            try {
+                const savedPrices = JSON.parse(localStorage.getItem(PRICES_STORAGE_KEY));
+                tempPrices = savedPrices ? JSON.parse(JSON.stringify(savedPrices)) : JSON.parse(JSON.stringify(DEFAULT_PRICES));
+            } catch (e) {
+                tempPrices = JSON.parse(JSON.stringify(DEFAULT_PRICES));
+            }
+
+            try {
+                const savedStatus = JSON.parse(localStorage.getItem(STATUS_STORAGE_KEY));
+                tempStatus = Object.assign({}, DEFAULT_STATUS, savedStatus || {});
+            } catch (e) {
+                tempStatus = Object.assign({}, DEFAULT_STATUS);
+            }
+
+            renderStatusButtons();
+            renderPriceEditor();
+        }
+
+        function renderStatusButtons() {
+            ['ml-usa', 'ml-gen', 'ff', 'bs'].forEach(key => {
+                const btn = document.getElementById(`toggle-${key}`);
+                if (!btn) return;
+                const isActive = Boolean(tempStatus[key]);
+                btn.className = `status-pill ${isActive ? 'active' : 'paused'}`;
+                btn.innerText = isActive ? 'Activo' : 'En mantenimiento';
+            });
+        }
+
+        function toggleServerStatus(key) {
+            tempStatus[key] = !tempStatus[key];
+            renderStatusButtons();
+        }
+
+        function renderPriceEditor() {
+            const game = document.getElementById('price-game-select').value;
+            const pay = document.getElementById('price-pay-select').value;
+            const container = document.getElementById('price-editor-list');
+            const labels = PRICE_LABELS[game] || [];
+            const list = (tempPrices[game] && tempPrices[game][pay]) || DEFAULT_PRICES[game][pay];
+
+            container.innerHTML = labels.map((label, idx) => `
+                <div class="admin-item" style="padding: 8px 12px; margin-bottom: 6px;">
+                    <span style="font-size: 0.82rem; font-weight: 600;">${label}</span>
+                    <input type="number" min="0" class="form-control" style="width: 110px; padding: 6px 8px; text-align: right;"
+                           value="${list[idx] ?? 0}" onchange="tempPrices['${game}']['${pay}'][${idx}] = Math.max(0, parseInt(this.value) || 0)">
+                </div>
+            `).join('');
+        }
+
+        function guardarPreciosYEstado() {
+            localStorage.setItem(PRICES_STORAGE_KEY, JSON.stringify(tempPrices));
+            localStorage.setItem(STATUS_STORAGE_KEY, JSON.stringify(tempStatus));
+            const alertBox = document.getElementById('alertSuccess');
+            alertBox.innerText = '¡Precios y estado guardados con éxito! ✅';
+            alertBox.style.display = 'block';
+            setTimeout(() => { alertBox.style.display = 'none'; }, 3000);
+        }
+
+        function resetPreciosDefecto() {
+            if (!confirm('¿Restaurar precios y estados a los valores por defecto?')) return;
+            tempPrices = JSON.parse(JSON.stringify(DEFAULT_PRICES));
+            tempStatus = Object.assign({}, DEFAULT_STATUS);
+            localStorage.setItem(PRICES_STORAGE_KEY, JSON.stringify(tempPrices));
+            localStorage.setItem(STATUS_STORAGE_KEY, JSON.stringify(tempStatus));
+            renderStatusButtons();
+            renderPriceEditor();
+        }
+
+        function exportarPreciosJSON() {
+            const payload = JSON.stringify({ prices: tempPrices, status: tempStatus }, null, 2);
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(payload).then(() => alert('JSON de precios y estado copiado.'));
             } else {
-                chevron.className = "fa-solid fa-chevron-down";
+                prompt('Copia tu JSON:', payload);
             }
         }
 
         document.addEventListener("DOMContentLoaded", () => {
             cargarVisitasAdmin();
+            initPricesAndStatus();
 
             const authScreen = document.getElementById("auth-screen");
             const authForm = document.getElementById("auth-form");
@@ -349,7 +540,6 @@
                 }
             });
 
-            // Cargar portadas guardadas previamente
             const savedImages = JSON.parse(localStorage.getItem('diamantes_game_covers')) || {};
             tempCovers = savedImages;
             if (savedImages.ff) document.getElementById('prev-ff').src = savedImages.ff;
@@ -543,7 +733,6 @@
             renderList();
         });
 
-        // Función para cargar portadas desde la galería con compresión automática
         function cargarPortadaGaleria(event, game) {
             const file = event.target.files[0];
             if (file) {
@@ -580,8 +769,8 @@
 
         function guardarPortadas() {
             localStorage.setItem('diamantes_game_covers', JSON.stringify(tempCovers));
-            
             const alertBox = document.getElementById('alertSuccess');
+            alertBox.innerText = '¡Portadas guardadas con éxito! ✅';
             alertBox.style.display = 'block';
             setTimeout(() => { alertBox.style.display = 'none'; }, 3000);
         }
