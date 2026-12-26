@@ -123,10 +123,7 @@
 
         .form-control:focus { border-color: var(--primary); box-shadow: 0 0 10px rgba(0, 240, 255, 0.3); }
 
-        /* Estilo input de archivo (Galería) */
-        input[type="file"] {
-            padding: 8px; cursor: pointer;
-        }
+        input[type="file"] { padding: 8px; cursor: pointer; }
         input[type="file"]::file-selector-button {
             background: var(--primary); color: var(--bg-dark); border: none; padding: 6px 12px;
             border-radius: 6px; font-weight: 700; cursor: pointer; margin-right: 10px; transition: 0.2s;
@@ -152,7 +149,6 @@
         }
         .btn-cancel:hover { background: rgba(255, 255, 255, 0.2); }
 
-        /* Lista de elementos activos */
         .admin-item {
             background: rgba(10, 12, 22, 0.6); border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 12px; padding: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px;
@@ -206,7 +202,6 @@
 </head>
 <body>
 
-    <!-- Pantalla de Contraseña -->
     <div id="auth-screen">
         <div class="auth-card">
             <div class="auth-icon"><i class="fa-solid fa-lock"></i></div>
@@ -229,7 +224,6 @@
 
         <div id="alertSuccess" class="alert-success">¡Cambios guardados con éxito! ✅</div>
 
-        <!-- TARJETA DE CONTADOR DE VISITAS -->
         <div style="background: linear-gradient(135deg, #1f2937, #111827); border: 1px solid #374151; border-radius: 18px; padding: 18px 22px; color: white; margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 10px 30px rgba(0,0,0,0.4);">
             <div>
                 <p style="margin: 0; font-size: 0.8rem; color: #9ca3af; text-transform: uppercase; font-weight: bold; letter-spacing: 0.5px;">👁️ Visitas Totales a la Web</p>
@@ -240,7 +234,6 @@
             </div>
         </div>
 
-        <!-- MENÚ PLEGABLE (OCULTO POR DEFECTO): PORTADAS DE LOS JUEGOS -->
         <div class="accordion-card" id="coversAccordionCard">
             <button type="button" class="accordion-toggle-btn" onclick="togglePortadasMenu()">
                 <span><i class="fa-solid fa-image" style="margin-right: 6px;"></i> Administrar Portadas de Juegos (Oculto)</span>
@@ -278,7 +271,6 @@
             </div>
         </div>
 
-        <!-- MENÚ PLEGABLE (OCULTO POR DEFECTO): PRECIOS Y ESTADO DE SERVIDORES -->
         <div class="accordion-card" id="pricesAccordionCard">
             <button type="button" class="accordion-toggle-btn" onclick="togglePreciosMenu()">
                 <span><i class="fa-solid fa-tags" style="margin-right: 6px;"></i> Precios y Estado de Servidores (Oculto)</span>
@@ -310,11 +302,12 @@
 
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
                     <div class="form-group">
-                        <label for="price-game-select">Juego:</label>
+                        <label for="price-game-select">Juego / Servidor:</label>
                         <select id="price-game-select" class="form-control" onchange="renderPriceEditor()">
                             <option value="ff">Free Fire</option>
                             <option value="bs">Blood Strike</option>
                             <option value="ml-gen">Mobile Legends (General)</option>
+                            <option value="ml-usa">Mobile Legends (EE.UU)</option>
                         </select>
                     </div>
                     <div class="form-group">
@@ -342,7 +335,6 @@
             </div>
         </div>
 
-        <!-- SECCIÓN 2: ANUNCIOS DEL CARRUSEL -->
         <section class="section-card">
             <div class="section-header" id="form-section-title">
                 <i class="fa-solid fa-circle-plus"></i>
@@ -379,7 +371,6 @@
             </form>
         </section>
 
-        <!-- Lista de Elementos Activos -->
         <section class="section-card">
             <div class="section-header">
                 <i class="fa-solid fa-list-check"></i>
@@ -412,13 +403,18 @@
             'ml-gen': {
                 saldo: [270, 420, 840, 1255, 3970, 7910, 550],
                 tarjeta: [1200, 1890, 3785, 5645, 17900, 35660, 2470]
+            },
+            'ml-usa': {
+                saldo: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+                tarjeta: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
             }
         };
 
         const PRICE_LABELS = {
             ff: ['110 Diamantes', '220 Diamantes', '341 Diamantes', '572 Diamantes', '1166 Diamantes', '2398 Diamantes', 'Membresía Semanal', 'Membresía Mensual'],
             bs: ['105 Oro', '320 Oro', '540 Oro', '1100 Oro', '2260 Oro', 'Strike Pass Elite', 'Strike Pass Prem.', 'Bolsa Suerte', 'Pase Aumento Nivel'],
-            'ml-gen': ['55 Diamantes', '86 Diamantes', '172 Diamantes', '257 Diamantes', '706 Diamantes', '1412 Diamantes', 'Pase Semanal General']
+            'ml-gen': ['55 Diamantes', '86 Diamantes', '172 Diamantes', '257 Diamantes', '706 Diamantes', '1412 Diamantes', 'Pase Semanal General'],
+            'ml-usa': ['56 Diamantes', '278 Diamantes', '571 Diamantes', '1192 Diamantes', '1788 Diamantes', '3005 Diamantes', '3606 Diamantes', '4810 Diamantes', '6012 Diamantes', 'Pase Semanal EE.UU']
         };
 
         const DEFAULT_STATUS = {
@@ -461,7 +457,10 @@
         function initPricesAndStatus() {
             try {
                 const savedPrices = JSON.parse(localStorage.getItem(PRICES_STORAGE_KEY));
-                tempPrices = savedPrices ? JSON.parse(JSON.stringify(savedPrices)) : JSON.parse(JSON.stringify(DEFAULT_PRICES));
+                tempPrices = Object.assign({}, DEFAULT_PRICES, savedPrices || {});
+                Object.keys(DEFAULT_PRICES).forEach(gameKey => {
+                    tempPrices[gameKey] = Object.assign({}, DEFAULT_PRICES[gameKey], tempPrices[gameKey] || {});
+                });
             } catch (e) {
                 tempPrices = JSON.parse(JSON.stringify(DEFAULT_PRICES));
             }
@@ -497,15 +496,19 @@
             const pay = document.getElementById('price-pay-select').value;
             const container = document.getElementById('price-editor-list');
             const labels = PRICE_LABELS[game] || [];
-            const list = (tempPrices[game] && tempPrices[game][pay]) || DEFAULT_PRICES[game][pay];
+            const defaultList = DEFAULT_PRICES[game][pay] || [];
+            const savedList = (tempPrices[game] && tempPrices[game][pay]) || defaultList;
 
-            container.innerHTML = labels.map((label, idx) => `
-                <div class="admin-item" style="padding: 8px 12px; margin-bottom: 6px;">
-                    <span style="font-size: 0.82rem; font-weight: 600;">${label}</span>
-                    <input type="number" min="0" class="form-control" style="width: 110px; padding: 6px 8px; text-align: right;"
-                           value="${list[idx] ?? 0}" onchange="tempPrices['${game}']['${pay}'][${idx}] = Math.max(0, parseInt(this.value) || 0)">
-                </div>
-            `).join('');
+            container.innerHTML = labels.map((label, idx) => {
+                const val = savedList[idx] !== undefined ? savedList[idx] : (defaultList[idx] ?? 0);
+                return `
+                    <div class="admin-item" style="padding: 8px 12px; margin-bottom: 6px;">
+                        <span style="font-size: 0.82rem; font-weight: 600;">${label}</span>
+                        <input type="number" min="0" class="form-control" style="width: 110px; padding: 6px 8px; text-align: right;"
+                               value="${val}" onchange="tempPrices['${game}']['${pay}'][${idx}] = Math.max(0, parseInt(this.value) || 0)">
+                    </div>
+                `;
+            }).join('');
         }
 
         function guardarPreciosYEstado() {
@@ -559,14 +562,12 @@
                 }
             });
 
-            // Cargar portadas guardadas en los previews
             const savedImages = JSON.parse(localStorage.getItem('diamantes_game_covers')) || {};
             tempCovers = savedImages;
             if (savedImages.ff) document.getElementById('prev-ff').src = savedImages.ff;
             if (savedImages.bs) document.getElementById('prev-bs').src = savedImages.bs;
             if (savedImages.ml) document.getElementById('prev-ml').src = savedImages.ml;
 
-            // Lógica de anuncios del carrusel
             const form = document.getElementById("offer-form");
             const listContainer = document.getElementById("active-items-list");
             const editIndexInput = document.getElementById("edit-index");
