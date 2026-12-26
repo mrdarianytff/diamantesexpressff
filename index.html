@@ -4,16 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Diamantes Express FF | Tienda Oficial de Recargas</title>
-    <!-- PWA y soporte de íconos para Android / iOS -->
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#0a0c16">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Diamantes Express">
     <link rel="apple-touch-icon" href="icon.jpg">
-    <!-- FontAwesome para íconos interactivos -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Fuentes modernas de Google -->
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -27,12 +24,7 @@
             --text-muted: #a0aec0;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Poppins', sans-serif;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
 
         body {
             background-color: var(--bg-dark);
@@ -46,7 +38,6 @@
             overflow-x: hidden;
         }
 
-        /* Banner Promocional */
         .top-banner {
             background: linear-gradient(90deg, var(--secondary), #7928ca, var(--primary));
             background-size: 200% auto;
@@ -65,11 +56,7 @@
             100% { background-position: 0% 50%; }
         }
 
-        /* Header / Logo */
-        header {
-            text-align: center;
-            padding: 30px 20px 20px;
-        }
+        header { text-align: center; padding: 30px 20px 20px; }
 
         .logo-title {
             font-family: 'Orbitron', sans-serif;
@@ -83,18 +70,9 @@
             letter-spacing: 1px;
         }
 
-        .logo-subtitle {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            margin-top: 5px;
-        }
+        .logo-subtitle { color: var(--text-muted); font-size: 0.95rem; margin-top: 5px; }
 
-        /* Botón pequeño Instalar Aplicación */
-        .install-app-bar {
-            display: flex;
-            justify-content: center;
-            margin-bottom: 18px;
-        }
+        .install-app-bar { display: flex; justify-content: center; margin-bottom: 18px; }
 
         .btn-install-app {
             background: linear-gradient(135deg, rgba(0, 240, 255, 0.16), rgba(255, 0, 127, 0.16));
@@ -112,636 +90,133 @@
             transition: 0.25s ease;
         }
 
-        .btn-install-app:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 0 18px rgba(0, 240, 255, 0.45);
-        }
+        .btn-install-app:hover { transform: translateY(-1px); box-shadow: 0 0 18px rgba(0, 240, 255, 0.45); }
+        .btn-install-app i { color: var(--accent); }
 
-        .btn-install-app i {
-            color: var(--accent);
-        }
-
-        /* Modal Guía iPhone / Instrucciones */
         .install-modal-backdrop {
-            position: fixed;
-            inset: 0;
-            background: rgba(5, 7, 15, 0.82);
-            backdrop-filter: blur(6px);
-            z-index: 999;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
+            position: fixed; inset: 0; background: rgba(5, 7, 15, 0.82); backdrop-filter: blur(6px);
+            z-index: 999; display: none; align-items: center; justify-content: center; padding: 16px;
         }
-
-        .install-modal-backdrop.show {
-            display: flex;
-        }
+        .install-modal-backdrop.show { display: flex; }
 
         .install-modal-card {
-            width: 100%;
-            max-width: 410px;
-            background: #12172a;
-            border: 1px solid var(--primary);
-            border-radius: 18px;
-            padding: 20px;
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.65);
-            color: #fff;
+            width: 100%; max-width: 410px; background: #12172a; border: 1px solid var(--primary);
+            border-radius: 18px; padding: 20px; box-shadow: 0 15px 40px rgba(0, 0, 0, 0.65); color: #fff;
         }
 
         .install-modal-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 12px;
-            padding-bottom: 10px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex; align-items: center; justify-content: space-between;
+            margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         }
 
-        .install-modal-title {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.95rem;
-            color: var(--primary);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
+        .install-modal-title { font-family: 'Orbitron', sans-serif; font-size: 0.95rem; color: var(--primary); display: flex; align-items: center; gap: 8px; }
+        .install-modal-close { background: rgba(255, 255, 255, 0.08); border: none; color: #fff; width: 30px; height: 30px; border-radius: 8px; cursor: pointer; font-size: 1rem; }
 
-        .install-modal-close {
-            background: rgba(255, 255, 255, 0.08);
-            border: none;
-            color: #fff;
-            width: 30px;
-            height: 30px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 1rem;
-        }
+        .install-steps-list { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 0.84rem; color: #e2e8f0; line-height: 1.45; margin-bottom: 12px; }
+        .install-steps-list li { background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; padding: 10px 12px; }
 
-        .install-steps-list {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            font-size: 0.84rem;
-            color: #e2e8f0;
-            line-height: 1.45;
-            margin-bottom: 12px;
-        }
+        .install-tip-box { background: rgba(255, 230, 0, 0.09); border: 1px dashed rgba(255, 230, 0, 0.45); border-radius: 10px; padding: 10px 12px; font-size: 0.78rem; color: #fef08a; line-height: 1.4; margin-bottom: 14px; }
 
-        .install-steps-list li {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 10px;
-            padding: 10px 12px;
-        }
+        .btn-modal-ok { width: 100%; background: linear-gradient(90deg, var(--primary), #38bdf8); color: #0a0c16; border: none; padding: 10px; border-radius: 10px; font-family: 'Orbitron', sans-serif; font-size: 0.85rem; font-weight: 800; cursor: pointer; }
 
-        .install-tip-box {
-            background: rgba(255, 230, 0, 0.09);
-            border: 1px dashed rgba(255, 230, 0, 0.45);
-            border-radius: 10px;
-            padding: 10px 12px;
-            font-size: 0.78rem;
-            color: #fef08a;
-            line-height: 1.4;
-            margin-bottom: 14px;
-        }
+        .container { max-width: 900px; margin: 0 auto; padding: 0 15px; }
 
-        .btn-modal-ok {
-            width: 100%;
-            background: linear-gradient(90deg, var(--primary), #38bdf8);
-            color: #0a0c16;
-            border: none;
-            padding: 10px;
-            border-radius: 10px;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.85rem;
-            font-weight: 800;
-            cursor: pointer;
-        }
+        .trust-badges { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 25px; }
+        .badge-item { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 12px 8px; text-align: center; backdrop-filter: blur(10px); transition: 0.3s; }
+        .badge-item:hover { border-color: var(--primary); transform: translateY(-2px); }
+        .badge-item i { font-size: 1.4rem; color: var(--primary); margin-bottom: 5px; }
+        .badge-item span { display: block; font-size: 0.75rem; font-weight: 600; color: #e2e8f0; }
 
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 0 15px;
-        }
-
-        /* Insignias de confianza */
-        .trust-badges {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 12px;
-            margin-bottom: 25px;
-        }
-
-        .badge-item {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 12px;
-            padding: 12px 8px;
-            text-align: center;
-            backdrop-filter: blur(10px);
-            transition: 0.3s;
-        }
-
-        .badge-item:hover {
-            border-color: var(--primary);
-            transform: translateY(-2px);
-        }
-
-        .badge-item i {
-            font-size: 1.4rem;
-            color: var(--primary);
-            margin-bottom: 5px;
-        }
-
-        .badge-item span {
-            display: block;
-            font-size: 0.75rem;
-            font-weight: 600;
-            color: #e2e8f0;
-        }
-
-        /* CARRUSEL HORIZONTAL COMPACTO */
-        .carousel-container-wrapper {
-            margin-bottom: 25px;
-        }
-
-        .carousel-scroll {
-            display: flex;
-            overflow-x: auto;
-            gap: 12px;
-            padding-bottom: 10px;
-            scroll-snap-type: x mandatory;
-            -webkit-overflow-scrolling: touch;
-        }
-
-        .carousel-scroll::-webkit-scrollbar {
-            height: 4px;
-        }
-        .carousel-scroll::-webkit-scrollbar-thumb {
-            background: rgba(0, 240, 255, 0.3);
-            border-radius: 10px;
-        }
+        .carousel-container-wrapper { margin-bottom: 25px; }
+        .carousel-scroll { display: flex; overflow-x: auto; gap: 12px; padding-bottom: 10px; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+        .carousel-scroll::-webkit-scrollbar { height: 4px; }
+        .carousel-scroll::-webkit-scrollbar-thumb { background: rgba(0, 240, 255, 0.3); border-radius: 10px; }
 
         .carousel-card {
-            min-width: 230px;
-            width: 65vw;
-            max-width: 260px;
-            flex-shrink: 0;
-            scroll-snap-align: start;
+            min-width: 230px; width: 65vw; max-width: 260px; flex-shrink: 0; scroll-snap-align: start;
             background: linear-gradient(135deg, rgba(255, 0, 127, 0.15), rgba(0, 240, 255, 0.15));
-            border: 2px solid var(--secondary);
-            border-radius: 16px;
-            padding: 12px;
-            backdrop-filter: blur(12px);
-            box-shadow: 0 0 15px rgba(255, 0, 127, 0.2);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
+            border: 2px solid var(--secondary); border-radius: 16px; padding: 12px; backdrop-filter: blur(12px);
+            box-shadow: 0 0 15px rgba(255, 0, 127, 0.2); display: flex; flex-direction: column; justify-content: space-between;
         }
+        .carousel-card-title { font-family: 'Orbitron', sans-serif; font-size: 0.85rem; color: #fff; margin-bottom: 8px; text-transform: uppercase; text-shadow: 0 0 8px rgba(255, 0, 127, 0.5); text-align: center; }
+        .carousel-img-box { width: 100%; height: 320px; background: rgba(0, 0, 0, 0.4); border-radius: 10px; border: 1px solid rgba(0, 240, 255, 0.3); overflow: hidden; margin-bottom: 8px; display: flex; align-items: center; justify-content: center; }
+        .carousel-card-img { width: 100%; height: 100%; object-fit: contain; display: block; }
+        .carousel-card-text { font-size: 0.72rem; color: #e2e8f0; line-height: 1.3; white-space: pre-line; max-height: 70px; overflow-y: auto; margin-top: 4px; }
 
-        .carousel-card-title {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.85rem;
-            color: #fff;
-            margin-bottom: 8px;
-            text-transform: uppercase;
-            text-shadow: 0 0 8px rgba(255, 0, 127, 0.5);
-            text-align: center;
-        }
-
-        .carousel-img-box {
-            width: 100%;
-            height: 320px;
-            background: rgba(0, 0, 0, 0.4);
-            border-radius: 10px;
-            border: 1px solid rgba(0, 240, 255, 0.3);
-            overflow: hidden;
-            margin-bottom: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .carousel-card-img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            display: block;
-        }
-
-        .carousel-card-text {
-            font-size: 0.72rem;
-            color: #e2e8f0;
-            line-height: 1.3;
-            white-space: pre-line;
-            max-height: 70px;
-            overflow-y: auto;
-            margin-top: 4px;
-        }
-
-        /* Secciones principales */
-        .section-card {
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 18px;
-            padding: 22px;
-            margin-bottom: 25px;
-            backdrop-filter: blur(12px);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-        }
-
-        .section-header {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 1.1rem;
-            color: #fff;
-            margin-bottom: 18px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-            padding-bottom: 10px;
-        }
-
+        .section-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 18px; padding: 22px; margin-bottom: 25px; backdrop-filter: blur(12px); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4); }
+        .section-header { display: flex; align-items: center; gap: 10px; font-family: 'Orbitron', sans-serif; font-size: 1.1rem; color: #fff; margin-bottom: 18px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); padding-bottom: 10px; }
         .section-header i { color: var(--primary); }
 
-        /* SUB-TABS SERVIDORES ML */
-        .server-subtabs {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-            margin-bottom: 15px;
-            background: rgba(0, 0, 0, 0.3);
-            padding: 6px;
-            border-radius: 12px;
-            border: 1px solid rgba(0, 240, 255, 0.2);
-        }
+        .server-subtabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 15px; background: rgba(0, 0, 0, 0.3); padding: 6px; border-radius: 12px; border: 1px solid rgba(0, 240, 255, 0.2); }
+        .server-subtab-btn { background: transparent; border: none; padding: 8px; border-radius: 8px; color: var(--text-muted); font-size: 0.75rem; font-weight: 700; cursor: pointer; transition: 0.3s; text-align: center; }
+        .server-subtab-btn.active { background: var(--primary); color: #0a0c16; box-shadow: 0 0 10px rgba(0, 240, 255, 0.4); }
 
-        .server-subtab-btn {
-            background: transparent;
-            border: none;
-            padding: 8px;
-            border-radius: 8px;
-            color: var(--text-muted);
-            font-size: 0.75rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: 0.3s;
-            text-align: center;
-        }
-
-        .server-subtab-btn.active {
-            background: var(--primary);
-            color: #0a0c16;
-            box-shadow: 0 0 10px rgba(0, 240, 255, 0.4);
-        }
-
-        /* Formulario Inputs */
-        .input-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 15px;
-        }
-
+        .input-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
         @media (max-width: 600px) { .input-grid { grid-template-columns: 1fr; } }
 
-        .form-group {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
+        .form-group { display: flex; flex-direction: column; gap: 6px; }
+        .form-group label { font-size: 0.85rem; font-weight: 600; color: var(--text-muted); }
 
-        .form-group label {
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: var(--text-muted);
-        }
-
-        .form-control {
-            background: rgba(10, 12, 22, 0.8);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            border-radius: 10px;
-            padding: 12px 14px;
-            color: #fff;
-            font-size: 0.95rem;
-            outline: none;
-            transition: 0.3s;
-            user-select: text;
-            width: 100%;
-        }
-
-        .form-control:focus {
-            border-color: var(--primary);
-            box-shadow: 0 0 12px rgba(0, 240, 255, 0.3);
-        }
-
+        .form-control { background: rgba(10, 12, 22, 0.8); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 10px; padding: 12px 14px; color: #fff; font-size: 0.95rem; outline: none; transition: 0.3s; user-select: text; width: 100%; }
+        .form-control:focus { border-color: var(--primary); box-shadow: 0 0 12px rgba(0, 240, 255, 0.3); }
         select.form-control option { background: #101424; color: #fff; }
 
-        /* Tabs Método Pago */
-        .payment-tabs {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            margin-bottom: 20px;
-        }
+        .payment-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+        .tab-btn { background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1); padding: 12px; border-radius: 12px; color: var(--text-muted); font-weight: 600; font-size: 0.9rem; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.3s ease; }
+        .tab-btn.active { background: linear-gradient(135deg, rgba(0, 240, 255, 0.15), rgba(255, 0, 127, 0.15)); border-color: var(--primary); color: #fff; box-shadow: 0 0 15px rgba(0, 240, 255, 0.2); }
 
-        .tab-btn {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 12px;
-            border-radius: 12px;
-            color: var(--text-muted);
-            font-weight: 600;
-            font-size: 0.9rem;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            transition: all 0.3s ease;
-        }
-
-        .tab-btn.active {
-            background: linear-gradient(135deg, rgba(0, 240, 255, 0.15), rgba(255, 0, 127, 0.15));
-            border-color: var(--primary);
-            color: #fff;
-            box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
-        }
-
-        /* Grid de Paquetes */
-        .packages-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-            gap: 12px;
-        }
-
-        .pkg-card {
-            background: rgba(10, 12, 22, 0.6);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 14px;
-            padding: 12px 8px;
-            text-align: center;
-            position: relative;
-            overflow: visible;
-            transition: all 0.25s ease;
-        }
-
-        .pkg-card:hover {
-            border-color: var(--primary);
-            box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
-        }
-
-        .pkg-card.selected {
-            background: linear-gradient(145deg, rgba(0, 240, 255, 0.2), rgba(10, 12, 22, 0.95));
-            border: 2px solid var(--primary);
-            box-shadow: 0 0 20px rgba(0, 240, 255, 0.4);
-        }
-
-        .pkg-card .badge-popular {
-            position: absolute;
-            top: -8px; right: 50%;
-            transform: translateX(50%);
-            background: var(--secondary);
-            color: #fff;
-            font-size: 0.55rem;
-            font-weight: 800;
-            padding: 2px 8px;
-            border-radius: 10px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            z-index: 2;
-        }
-
+        .packages-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+        .pkg-card { background: rgba(10, 12, 22, 0.6); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 14px; padding: 12px 8px; text-align: center; position: relative; overflow: visible; transition: all 0.25s ease; }
+        .pkg-card:hover { border-color: var(--primary); box-shadow: 0 0 15px rgba(0, 240, 255, 0.2); }
+        .pkg-card.selected { background: linear-gradient(145deg, rgba(0, 240, 255, 0.2), rgba(10, 12, 22, 0.95)); border: 2px solid var(--primary); box-shadow: 0 0 20px rgba(0, 240, 255, 0.4); }
+        .pkg-card .badge-popular { position: absolute; top: -8px; right: 50%; transform: translateX(50%); background: var(--secondary); color: #fff; font-size: 0.55rem; font-weight: 800; padding: 2px 8px; border-radius: 10px; text-transform: uppercase; letter-spacing: 0.5px; z-index: 2; }
         .pkg-icon { font-size: 1.5rem; margin-bottom: 4px; color: var(--primary); }
         .pkg-title { font-size: 0.8rem; font-weight: 700; margin-bottom: 2px; color: #fff; }
         .pkg-price { font-size: 0.95rem; font-family: 'Orbitron', sans-serif; font-weight: 800; color: var(--accent); margin-bottom: 8px; }
 
-        .quantity-control {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            background: rgba(0, 0, 0, 0.4);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            border-radius: 8px;
-            padding: 4px;
-        }
-
-        .qty-btn {
-            background: rgba(0, 240, 255, 0.2);
-            border: none;
-            color: #fff;
-            width: 24px;
-            height: 24px;
-            border-radius: 6px;
-            font-weight: 700;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: 0.2s;
-        }
-
+        .quantity-control { display: flex; align-items: center; justify-content: center; gap: 6px; background: rgba(0, 0, 0, 0.4); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 8px; padding: 4px; }
+        .qty-btn { background: rgba(0, 240, 255, 0.2); border: none; color: #fff; width: 24px; height: 24px; border-radius: 6px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.2s; }
         .qty-btn:hover { background: var(--primary); color: #0a0c16; }
         .qty-value { font-family: 'Orbitron', sans-serif; font-size: 0.85rem; font-weight: 700; color: #fff; min-width: 20px; text-align: center; }
 
-        /* OVERLAY DE MANTENIMIENTO */
-        .maintenance-wrapper {
-            position: relative;
-            border-radius: 16px;
-            overflow: hidden;
-        }
+        .maintenance-wrapper { position: relative; border-radius: 16px; overflow: hidden; }
+        .maintenance-overlay { position: absolute; inset: 0; background: rgba(10, 12, 22, 0.78); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); z-index: 20; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 25px 15px; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 16px; }
+        .maintenance-icon { font-size: 3.2rem; margin-bottom: 12px; filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.6)); }
+        .maintenance-title { font-family: 'Orbitron', sans-serif; font-size: 1.35rem; font-weight: 900; color: #ffffff; line-height: 1.25; margin-bottom: 10px; letter-spacing: 0.5px; }
+        .maintenance-desc { font-size: 0.9rem; color: #cbd5e1; max-width: 280px; line-height: 1.5; }
 
-        .maintenance-overlay {
-            position: absolute;
-            inset: 0;
-            background: rgba(10, 12, 22, 0.78);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            z-index: 20;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 25px 15px;
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 16px;
-        }
+        .calculator-card { background: linear-gradient(135deg, rgba(22, 27, 46, 0.9), rgba(10, 12, 22, 0.95)); border: 1px solid rgba(255, 230, 0, 0.4); border-radius: 18px; padding: 16px; margin-bottom: 25px; box-shadow: 0 10px 30px rgba(255, 230, 0, 0.1); transition: all 0.3s ease; }
+        .calculator-toggle-btn { width: 100%; background: transparent; border: none; color: var(--accent); font-family: 'Orbitron', sans-serif; font-size: 0.88rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: space-between; padding: 4px; text-align: left; gap: 8px; }
+        .calculator-body { display: none; margin-top: 15px; padding-top: 15px; border-top: 1px dashed rgba(255, 230, 0, 0.2); }
+        .calculator-card.open .calculator-body { display: block; }
 
-        .maintenance-icon {
-            font-size: 3.2rem;
-            margin-bottom: 12px;
-            filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.6));
-        }
+        .calc-mode-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; background: rgba(0, 0, 0, 0.4); padding: 5px; border-radius: 12px; border: 1px solid rgba(255, 230, 0, 0.2); }
+        .calc-mode-btn { background: transparent; border: none; padding: 8px 6px; border-radius: 8px; color: var(--text-muted); font-size: 0.78rem; font-weight: 700; cursor: pointer; transition: 0.25s; text-align: center; }
+        .calc-mode-btn.active { background: var(--accent); color: #0a0c16; box-shadow: 0 0 10px rgba(255, 230, 0, 0.35); }
+        .calculator-desc { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px; }
+        .calculator-result { background: rgba(10, 12, 22, 0.85); border: 1px solid rgba(255, 230, 0, 0.35); border-radius: 12px; padding: 14px; margin-top: 15px; font-size: 0.85rem; }
 
-        .maintenance-title {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 1.35rem;
-            font-weight: 900;
-            color: #ffffff;
-            line-height: 1.25;
-            margin-bottom: 10px;
-            letter-spacing: 0.5px;
-        }
+        .btn-calculate { width: 100%; background: linear-gradient(90deg, var(--accent), #ffaa00); color: #0a0c16; border: none; padding: 10px; border-radius: 10px; font-size: 0.85rem; font-weight: 700; font-family: 'Orbitron', sans-serif; cursor: pointer; transition: 0.3s; margin-top: 10px; box-shadow: 0 4px 15px rgba(255, 230, 0, 0.3); }
+        .btn-calculate:hover { transform: scale(1.02); box-shadow: 0 6px 20px rgba(255, 230, 0, 0.5); }
 
-        .maintenance-desc {
-            font-size: 0.9rem;
-            color: #cbd5e1;
-            max-width: 280px;
-            line-height: 1.5;
-        }
-
-        /* CALCULADORA PLEGABLE BIDIRECCIONAL (ACORDEÓN) */
-        .calculator-card {
-            background: linear-gradient(135deg, rgba(22, 27, 46, 0.9), rgba(10, 12, 22, 0.95));
-            border: 1px solid rgba(255, 230, 0, 0.4);
-            border-radius: 18px;
-            padding: 16px;
-            margin-bottom: 25px;
-            box-shadow: 0 10px 30px rgba(255, 230, 0, 0.1);
-            transition: all 0.3s ease;
-        }
-
-        .calculator-toggle-btn {
-            width: 100%;
-            background: transparent;
-            border: none;
-            color: var(--accent);
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.88rem;
-            font-weight: 700;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 4px;
-            text-align: left;
-            gap: 8px;
-        }
-
-        .calculator-body {
-            display: none;
-            margin-top: 15px;
-            padding-top: 15px;
-            border-top: 1px dashed rgba(255, 230, 0, 0.2);
-        }
-
-        .calculator-card.open .calculator-body {
-            display: block;
-        }
-
-        .calc-mode-tabs {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-            margin-bottom: 14px;
-            background: rgba(0, 0, 0, 0.4);
-            padding: 5px;
-            border-radius: 12px;
-            border: 1px solid rgba(255, 230, 0, 0.2);
-        }
-
-        .calc-mode-btn {
-            background: transparent;
-            border: none;
-            padding: 8px 6px;
-            border-radius: 8px;
-            color: var(--text-muted);
-            font-size: 0.78rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: 0.25s;
-            text-align: center;
-        }
-
-        .calc-mode-btn.active {
-            background: var(--accent);
-            color: #0a0c16;
-            box-shadow: 0 0 10px rgba(255, 230, 0, 0.35);
-        }
-
-        .calculator-desc {
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            margin-bottom: 12px;
-        }
-
-        .calculator-result {
-            background: rgba(10, 12, 22, 0.85);
-            border: 1px solid rgba(255, 230, 0, 0.35);
-            border-radius: 12px;
-            padding: 14px;
-            margin-top: 15px;
-            font-size: 0.85rem;
-        }
-
-        .btn-calculate {
-            width: 100%;
-            background: linear-gradient(90deg, var(--accent), #ffaa00);
-            color: #0a0c16;
-            border: none;
-            padding: 10px;
-            border-radius: 10px;
-            font-size: 0.85rem;
-            font-weight: 700;
-            font-family: 'Orbitron', sans-serif;
-            cursor: pointer;
-            transition: 0.3s;
-            margin-top: 10px;
-            box-shadow: 0 4px 15px rgba(255, 230, 0, 0.3);
-        }
-
-        .btn-calculate:hover {
-            transform: scale(1.02);
-            box-shadow: 0 6px 20px rgba(255, 230, 0, 0.5);
-        }
-
-        .order-summary {
-            background: rgba(0, 240, 255, 0.05);
-            border: 1px dashed var(--primary);
-            border-radius: 12px;
-            padding: 15px;
-            margin-top: 18px;
-            font-size: 0.9rem;
-        }
-
+        .order-summary { background: rgba(0, 240, 255, 0.05); border: 1px dashed var(--primary); border-radius: 12px; padding: 15px; margin-top: 18px; font-size: 0.9rem; }
         .summary-title { font-family: 'Orbitron', sans-serif; font-size: 0.95rem; color: var(--primary); margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
 
-        .community-card {
-            background: linear-gradient(135deg, rgba(22, 27, 46, 0.9), rgba(10, 12, 22, 0.95));
-            border: 1px solid var(--primary);
-            border-radius: 18px;
-            padding: 25px;
-            text-align: center;
-            margin-bottom: 25px;
-            box-shadow: 0 10px 30px rgba(0, 240, 255, 0.15);
-        }
-
-        .community-img-container {
-            width: 100%; max-width: 280px; margin: 0 auto 15px; border-radius: 14px; overflow: hidden; border: 2px solid rgba(0, 240, 255, 0.3); box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
-        }
-
+        .community-card { background: linear-gradient(135deg, rgba(22, 27, 46, 0.9), rgba(10, 12, 22, 0.95)); border: 1px solid var(--primary); border-radius: 18px; padding: 25px; text-align: center; margin-bottom: 25px; box-shadow: 0 10px 30px rgba(0, 240, 255, 0.15); }
+        .community-img-container { width: 100%; max-width: 280px; margin: 0 auto 15px; border-radius: 14px; overflow: hidden; border: 2px solid rgba(0, 240, 255, 0.3); box-shadow: 0 0 15px rgba(0, 240, 255, 0.2); }
         .community-img-container img { width: 100%; height: auto; display: block; }
         .community-title { font-family: 'Orbitron', sans-serif; font-size: 1.2rem; color: #fff; margin-bottom: 8px; }
         .community-desc { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 18px; line-height: 1.4; }
         .community-desc a { color: var(--primary); text-decoration: underline; font-weight: 600; }
 
-        .btn-channel {
-            display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: linear-gradient(90deg, #25D366, #128C7E); color: #fff; text-decoration: none; padding: 12px 24px; border-radius: 12px; font-weight: 700; font-family: 'Orbitron', sans-serif; font-size: 0.95rem; box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3); transition: 0.3s;
-        }
-
+        .btn-channel { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: linear-gradient(90deg, #25D366, #128C7E); color: #fff; text-decoration: none; padding: 12px 24px; border-radius: 12px; font-weight: 700; font-family: 'Orbitron', sans-serif; font-size: 0.95rem; box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3); transition: 0.3s; }
         .btn-channel:hover { transform: scale(1.03); box-shadow: 0 8px 20px rgba(37, 211, 102, 0.5); }
 
         .steps-container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 15px; text-align: center; }
         .step-box { font-size: 0.75rem; color: var(--text-muted); }
         .step-number { width: 24px; height: 24px; background: rgba(0, 240, 255, 0.15); color: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 6px; font-weight: 700; font-size: 0.8rem; }
 
-        .btn-order {
-            width: 100%; background: linear-gradient(90deg, #25D366, #128C7E); color: #fff; border: none; padding: 16px; border-radius: 14px; font-size: 1.1rem; font-weight: 700; font-family: 'Orbitron', sans-serif; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 8px 25px rgba(37, 211, 102, 0.35); transition: all 0.3s ease; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 25px;
-        }
-
+        .btn-order { width: 100%; background: linear-gradient(90deg, #25D366, #128C7E); color: #fff; border: none; padding: 16px; border-radius: 14px; font-size: 1.1rem; font-weight: 700; font-family: 'Orbitron', sans-serif; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 8px 25px rgba(37, 211, 102, 0.35); transition: all 0.3s ease; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 25px; }
         .btn-order:hover { transform: scale(1.02); box-shadow: 0 10px 30px rgba(37, 211, 102, 0.5); }
 
         footer { text-align: center; margin-top: 30px; color: var(--text-muted); font-size: 0.8rem; }
@@ -749,7 +224,6 @@
 </head>
 <body>
 
-    <!-- Banner Promocional -->
     <div class="top-banner">
         🔥 ¡RECARGAS INSTANTÁNEAS Y 100% SEGURAS EN MENOS DE 5 MINUTOS! 🔥
     </div>
@@ -763,7 +237,6 @@
 
     <main class="container">
 
-        <!-- Botón pequeño Instalar Aplicación -->
         <div class="install-app-bar" id="installAppBar">
             <button type="button" class="btn-install-app" id="btnInstallApp" onclick="handleInstallClick()">
                 <i class="fa-solid fa-download"></i>
@@ -771,7 +244,6 @@
             </button>
         </div>
 
-        <!-- Modal de ayuda para iPhone (Safari) y otros navegadores -->
         <div class="install-modal-backdrop" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
             <div class="install-modal-card">
                 <div class="install-modal-header">
@@ -793,7 +265,6 @@
             </div>
         </div>
 
-        <!-- CARRUSEL DINÁMICO MULTI-ANUNCIO COMPACTO -->
         <div id="dynamicCarouselWrapper" class="carousel-container-wrapper" style="display: none;">
             <div style="font-family: 'Orbitron', sans-serif; font-size: 0.85rem; color: var(--primary); margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">
                 <i class="fa-solid fa-bullhorn"></i> Novedades y Ofertas
@@ -801,14 +272,12 @@
             <div id="dynamicCarouselScroll" class="carousel-scroll"></div>
         </div>
 
-        <!-- Insignias de confianza -->
         <div class="trust-badges">
             <div class="badge-item"><i class="fa-solid fa-bolt"></i><span>Entrega Rápida</span></div>
             <div class="badge-item"><i class="fa-solid fa-shield-halved"></i><span>100% Seguro</span></div>
             <div class="badge-item"><i class="fa-solid fa-headset"></i><span>Soporte 24/7</span></div>
         </div>
 
-        <!-- SECCIÓN DE SELECCIÓN DE JUEGOS (ARRIBA) -->
         <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 25px;" id="game-image-cards">
             <div onclick="switchGameAndScroll('ff')" id="card-btn-ff" style="cursor: pointer; border: 2px solid var(--primary); border-radius: 12px; overflow: hidden; background: rgba(10,12,22,0.8); transition: 0.3s; box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);" class="game-select-card">
                 <div style="width: 100%; height: 110px; background: #000;">
@@ -838,14 +307,12 @@
             </div>
         </div>
 
-        <!-- SECCIÓN 1: CONFIGURAR PEDIDO -->
         <section class="section-card" id="seccion-configurar">
             <div class="section-header">
                 <i class="fa-solid fa-user-gear"></i>
                 <span>1. Configurar Pedido</span>
             </div>
 
-            <!-- SUB-SELECTOR DE SERVIDOR (SOLO MOBILE LEGENDS) -->
             <div id="ml-server-container" style="display: none; margin-bottom: 15px;">
                 <label style="font-size: 0.8rem; font-weight: 700; color: var(--accent); display: block; margin-bottom: 6px;">
                     ⚠️ Tenemos 2 servidores, revisa bien el tuyo antes de pedir:
@@ -886,7 +353,6 @@
             </div>
         </section>
 
-        <!-- CALCULADORA INTELIGENTE BIDIRECCIONAL PLEGABLE -->
         <div class="calculator-card" id="calculatorCardContainer">
             <button class="calculator-toggle-btn" onclick="toggleCalculadora()">
                 <span><i class="fa-solid fa-calculator" style="margin-right: 6px;"></i> Calculadora Inteligente (Dinero o Diamantes) 🧮</span>
@@ -923,14 +389,12 @@
             </div>
         </div>
 
-        <!-- Sección 2: Selección de Paquetes -->
         <section class="section-card">
             <div class="section-header">
                 <i class="fa-solid fa-cart-shopping"></i>
                 <span>2. Selecciona tus Ofertas (Hasta 10 por opción)</span>
             </div>
 
-            <!-- Selector de Método de Pago -->
             <div class="payment-tabs">
                 <button class="tab-btn active" id="tab-saldo" onclick="switchPayTab('saldo')">
                     <i class="fa-solid fa-mobile-screen-button"></i> Saldo Móvil
@@ -940,62 +404,73 @@
                 </button>
             </div>
 
-            <!-- ===== BLOQUE FREE FIRE ===== -->
             <div id="game-section-ff">
-                <div class="packages-grid" id="grid-ff-saldo">
-                    <div class="pkg-card" id="card-ff-s-0"><div class="pkg-icon">💎</div><div class="pkg-title">110 Diamantes</div><div class="pkg-price">250 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('ff', 'saldo', 0, '110 Diamantes FF', 250, -1)">-</button><span class="qty-value" id="qty-ff-s-0">0</span><button class="qty-btn" onclick="updateQty('ff', 'saldo', 0, '110 Diamantes FF', 250, 1)">+</button></div></div>
-                    <div class="pkg-card" id="card-ff-s-1"><div class="pkg-icon">💎</div><div class="pkg-title">220 Diamantes</div><div class="pkg-price">500 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('ff', 'saldo', 1, '220 Diamantes FF', 500, -1)">-</button><span class="qty-value" id="qty-ff-s-1">0</span><button class="qty-btn" onclick="updateQty('ff', 'saldo', 1, '220 Diamantes FF', 500, 1)">+</button></div></div>
-                    <div class="pkg-card" id="card-ff-s-2"><span class="badge-popular">Popular</span><div class="pkg-icon">💎</div><div class="pkg-title">341 Diamantes</div><div class="pkg-price">750 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('ff', 'saldo', 2, '341 Diamantes FF', 750, -1)">-</button><span class="qty-value" id="qty-ff-s-2">0</span><button class="qty-btn" onclick="updateQty('ff', 'saldo', 2, '341 Diamantes FF', 750, 1)">+</button></div></div>
-                    <div class="pkg-card" id="card-ff-s-3"><div class="pkg-icon">💎</div><div class="pkg-title">572 Diamantes</div><div class="pkg-price">1250 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('ff', 'saldo', 3, '572 Diamantes FF', 1250, -1)">-</button><span class="qty-value" id="qty-ff-s-3">0</span><button class="qty-btn" onclick="updateQty('ff', 'saldo', 3, '572 Diamantes FF', 1250, 1)">+</button></div></div>
-                    <div class="pkg-card" id="card-ff-s-4"><div class="pkg-icon">💎</div><div class="pkg-title">1166 Diamantes</div><div class="pkg-price">2500 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('ff', 'saldo', 4, '1166 Diamantes FF', 2500, -1)">-</button><span class="qty-value" id="qty-ff-s-4">0</span><button class="qty-btn" onclick="updateQty('ff', 'saldo', 4, '1166 Diamantes FF', 2500, 1)">+</button></div></div>
-                    <div class="pkg-card" id="card-ff-s-5"><div class="pkg-icon">💎</div><div class="pkg-title">2398 Diamantes</div><div class="pkg-price">5000 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('ff', 'saldo', 5, '2398 Diamantes FF', 5000, -1)">-</button><span class="qty-value" id="qty-ff-s-5">0</span><button class="qty-btn" onclick="updateQty('ff', 'saldo', 5, '2398 Diamantes FF', 5000, 1)">+</button></div></div>
-                    <div class="pkg-card" id="card-ff-s-6"><div class="pkg-icon">👑</div><div class="pkg-title">Membresía Semanal</div><div class="pkg-price">750 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('ff', 'saldo', 6, 'Membresía Semanal FF', 750, -1)">-</button><span class="qty-value" id="qty-ff-s-6">0</span><button class="qty-btn" onclick="updateQty('ff', 'saldo', 6, 'Membresía Semanal FF', 750, 1)">+</button></div></div>
-                    <div class="pkg-card" id="card-ff-s-7"><div class="pkg-icon">👑</div><div class="pkg-title">Membresía Mensual</div><div class="pkg-price">3250 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('ff', 'saldo', 7, 'Membresía Mensual FF', 3250, -1)">-</button><span class="qty-value" id="qty-ff-s-7">0</span><button class="qty-btn" onclick="updateQty('ff', 'saldo', 7, 'Membresía Mensual FF', 3250, 1)">+</button></div></div>
-                </div>
+                <div class="maintenance-wrapper" id="maint-wrapper-ff">
+                    <div class="maintenance-overlay" id="maint-overlay-ff" style="display: none;">
+                        <div class="maintenance-icon">🛠️</div>
+                        <div class="maintenance-title">En mantenimiento</div>
+                        <div class="maintenance-desc">🚫 PAUSADO POR MANTENIMIENTO 🚫<br>Volvemos pronto con Free Fire.</div>
+                    </div>
+                    <div class="packages-grid" id="grid-ff-saldo">
+                        <div class="pkg-card" id="card-ff-s-0"><div class="pkg-icon">💎</div><div class="pkg-title">110 Diamantes</div><div class="pkg-price">250 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('ff', 'saldo', 0, '110 Diamantes FF', 250, -1)">-</button><span class="qty-value" id="qty-ff-s-0">0</span><button class="qty-btn" onclick="updateQty('ff', 'saldo', 0, '110 Diamantes FF', 250, 1)">+</button></div></div>
+                        <div class="pkg-card" id="card-ff-s-1"><div class="pkg-icon">💎</div><div class="pkg-title">220 Diamantes</div><div class="pkg-price">500 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('ff', 'saldo', 1, '220 Diamantes FF', 500, -1)">-</button><span class="qty-value" id="qty-ff-s-1">0</span><button class="qty-btn" onclick="updateQty('ff', 'saldo', 1, '220 Diamantes FF', 500, 1)">+</button></div></div>
+                        <div class="pkg-card" id="card-ff-s-2"><span class="badge-popular">Popular</span><div class="pkg-icon">💎</div><div class="pkg-title">341 Diamantes</div><div class="pkg-price">750 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('ff', 'saldo', 2, '341 Diamantes FF', 750, -1)">-</button><span class="qty-value" id="qty-ff-s-2">0</span><button class="qty-btn" onclick="updateQty('ff', 'saldo', 2, '341 Diamantes FF', 750, 1)">+</button></div></div>
+                        <div class="pkg-card" id="card-ff-s-3"><div class="pkg-icon">💎</div><div class="pkg-title">572 Diamantes</div><div class="pkg-price">1250 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('ff', 'saldo', 3, '572 Diamantes FF', 1250, -1)">-</button><span class="qty-value" id="qty-ff-s-3">0</span><button class="qty-btn" onclick="updateQty('ff', 'saldo', 3, '572 Diamantes FF', 1250, 1)">+</button></div></div>
+                        <div class="pkg-card" id="card-ff-s-4"><div class="pkg-icon">💎</div><div class="pkg-title">1166 Diamantes</div><div class="pkg-price">2500 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('ff', 'saldo', 4, '1166 Diamantes FF', 2500, -1)">-</button><span class="qty-value" id="qty-ff-s-4">0</span><button class="qty-btn" onclick="updateQty('ff', 'saldo', 4, '1166 Diamantes FF', 2500, 1)">+</button></div></div>
+                        <div class="pkg-card" id="card-ff-s-5"><div class="pkg-icon">💎</div><div class="pkg-title">2398 Diamantes</div><div class="pkg-price">5000 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('ff', 'saldo', 5, '2398 Diamantes FF', 5000, -1)">-</button><span class="qty-value" id="qty-ff-s-5">0</span><button class="qty-btn" onclick="updateQty('ff', 'saldo', 5, '2398 Diamantes FF', 5000, 1)">+</button></div></div>
+                        <div class="pkg-card" id="card-ff-s-6"><div class="pkg-icon">👑</div><div class="pkg-title">Membresía Semanal</div><div class="pkg-price">750 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('ff', 'saldo', 6, 'Membresía Semanal FF', 750, -1)">-</button><span class="qty-value" id="qty-ff-s-6">0</span><button class="qty-btn" onclick="updateQty('ff', 'saldo', 6, 'Membresía Semanal FF', 750, 1)">+</button></div></div>
+                        <div class="pkg-card" id="card-ff-s-7"><div class="pkg-icon">👑</div><div class="pkg-title">Membresía Mensual</div><div class="pkg-price">3250 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('ff', 'saldo', 7, 'Membresía Mensual FF', 3250, -1)">-</button><span class="qty-value" id="qty-ff-s-7">0</span><button class="qty-btn" onclick="updateQty('ff', 'saldo', 7, 'Membresía Mensual FF', 3250, 1)">+</button></div></div>
+                    </div>
 
-                <div class="packages-grid" id="grid-ff-tarjeta" style="display: none;">
-                    <div class="pkg-card" id="card-ff-t-0"><div class="pkg-icon">💎</div><div class="pkg-title">110 Diamantes</div><div class="pkg-price">1000 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('ff', 'tarjeta', 0, '110 Diamantes FF (Tarjeta)', 1000, -1)">-</button><span class="qty-value" id="qty-ff-t-0">0</span><button class="qty-btn" onclick="updateQty('ff', 'tarjeta', 0, '110 Diamantes FF (Tarjeta)', 1000, 1)">+</button></div></div>
-                    <div class="pkg-card" id="card-ff-t-1"><div class="pkg-icon">💎</div><div class="pkg-title">220 Diamantes</div><div class="pkg-price">2000 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('ff', 'tarjeta', 1, '220 Diamantes FF (Tarjeta)', 2000, -1)">-</button><span class="qty-value" id="qty-ff-t-1">0</span><button class="qty-btn" onclick="updateQty('ff', 'tarjeta', 1, '220 Diamantes FF (Tarjeta)', 2000, 1)">+</button></div></div>
-                    <div class="pkg-card" id="card-ff-t-2"><span class="badge-popular">Popular</span><div class="pkg-icon">💎</div><div class="pkg-title">341 Diamantes</div><div class="pkg-price">3000 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('ff', 'tarjeta', 2, '341 Diamantes FF (Tarjeta)', 3000, -1)">-</button><span class="qty-value" id="qty-ff-t-2">0</span><button class="qty-btn" onclick="updateQty('ff', 'tarjeta', 2, '341 Diamantes FF (Tarjeta)', 3000, 1)">+</button></div></div>
-                    <div class="pkg-card" id="card-ff-t-3"><div class="pkg-icon">💎</div><div class="pkg-title">572 Diamantes</div><div class="pkg-price">5000 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('ff', 'tarjeta', 3, '572 Diamantes FF (Tarjeta)', 5000, -1)">-</button><span class="qty-value" id="qty-ff-t-3">0</span><button class="qty-btn" onclick="updateQty('ff', 'tarjeta', 3, '572 Diamantes FF (Tarjeta)', 5000, 1)">+</button></div></div>
-                    <div class="pkg-card" id="card-ff-t-4"><div class="pkg-icon">💎</div><div class="pkg-title">1166 Diamantes</div><div class="pkg-price">10000 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('ff', 'tarjeta', 4, '1166 Diamantes FF (Tarjeta)', 10000, -1)">-</button><span class="qty-value" id="qty-ff-t-4">0</span><button class="qty-btn" onclick="updateQty('ff', 'tarjeta', 4, '1166 Diamantes FF (Tarjeta)', 10000, 1)">+</button></div></div>
-                    <div class="pkg-card" id="card-ff-t-5"><div class="pkg-icon">💎</div><div class="pkg-title">2398 Diamantes</div><div class="pkg-price">20000 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('ff', 'tarjeta', 5, '2398 Diamantes FF (Tarjeta)', 20000, -1)">-</button><span class="qty-value" id="qty-ff-t-5">0</span><button class="qty-btn" onclick="updateQty('ff', 'tarjeta', 5, '2398 Diamantes FF (Tarjeta)', 20000, 1)">+</button></div></div>
-                    <div class="pkg-card" id="card-ff-t-6"><div class="pkg-icon">👑</div><div class="pkg-title">Membresía Semanal</div><div class="pkg-price">3000 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('ff', 'tarjeta', 6, 'Membresía Semanal FF (Tarjeta)', 3000, -1)">-</button><span class="qty-value" id="qty-ff-t-6">0</span><button class="qty-btn" onclick="updateQty('ff', 'tarjeta', 6, 'Membresía Semanal FF (Tarjeta)', 3000, 1)">+</button></div></div>
-                    <div class="pkg-card" id="card-ff-t-7"><div class="pkg-icon">👑</div><div class="pkg-title">Membresía Mensual</div><div class="pkg-price">13000 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('ff', 'tarjeta', 7, 'Membresía Mensual FF (Tarjeta)', 13000, -1)">-</button><span class="qty-value" id="qty-ff-t-7">0</span><button class="qty-btn" onclick="updateQty('ff', 'tarjeta', 7, 'Membresía Mensual FF (Tarjeta)', 13000, 1)">+</button></div></div>
+                    <div class="packages-grid" id="grid-ff-tarjeta" style="display: none;">
+                        <div class="pkg-card" id="card-ff-t-0"><div class="pkg-icon">💎</div><div class="pkg-title">110 Diamantes</div><div class="pkg-price">1000 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('ff', 'tarjeta', 0, '110 Diamantes FF (Tarjeta)', 1000, -1)">-</button><span class="qty-value" id="qty-ff-t-0">0</span><button class="qty-btn" onclick="updateQty('ff', 'tarjeta', 0, '110 Diamantes FF (Tarjeta)', 1000, 1)">+</button></div></div>
+                        <div class="pkg-card" id="card-ff-t-1"><div class="pkg-icon">💎</div><div class="pkg-title">220 Diamantes</div><div class="pkg-price">2000 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('ff', 'tarjeta', 1, '220 Diamantes FF (Tarjeta)', 2000, -1)">-</button><span class="qty-value" id="qty-ff-t-1">0</span><button class="qty-btn" onclick="updateQty('ff', 'tarjeta', 1, '220 Diamantes FF (Tarjeta)', 2000, 1)">+</button></div></div>
+                        <div class="pkg-card" id="card-ff-t-2"><span class="badge-popular">Popular</span><div class="pkg-icon">💎</div><div class="pkg-title">341 Diamantes</div><div class="pkg-price">3000 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('ff', 'tarjeta', 2, '341 Diamantes FF (Tarjeta)', 3000, -1)">-</button><span class="qty-value" id="qty-ff-t-2">0</span><button class="qty-btn" onclick="updateQty('ff', 'tarjeta', 2, '341 Diamantes FF (Tarjeta)', 3000, 1)">+</button></div></div>
+                        <div class="pkg-card" id="card-ff-t-3"><div class="pkg-icon">💎</div><div class="pkg-title">572 Diamantes</div><div class="pkg-price">5000 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('ff', 'tarjeta', 3, '572 Diamantes FF (Tarjeta)', 5000, -1)">-</button><span class="qty-value" id="qty-ff-t-3">0</span><button class="qty-btn" onclick="updateQty('ff', 'tarjeta', 3, '572 Diamantes FF (Tarjeta)', 5000, 1)">+</button></div></div>
+                        <div class="pkg-card" id="card-ff-t-4"><div class="pkg-icon">💎</div><div class="pkg-title">1166 Diamantes</div><div class="pkg-price">10000 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('ff', 'tarjeta', 4, '1166 Diamantes FF (Tarjeta)', 10000, -1)">-</button><span class="qty-value" id="qty-ff-t-4">0</span><button class="qty-btn" onclick="updateQty('ff', 'tarjeta', 4, '1166 Diamantes FF (Tarjeta)', 10000, 1)">+</button></div></div>
+                        <div class="pkg-card" id="card-ff-t-5"><div class="pkg-icon">💎</div><div class="pkg-title">2398 Diamantes</div><div class="pkg-price">20000 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('ff', 'tarjeta', 5, '2398 Diamantes FF (Tarjeta)', 20000, -1)">-</button><span class="qty-value" id="qty-ff-t-5">0</span><button class="qty-btn" onclick="updateQty('ff', 'tarjeta', 5, '2398 Diamantes FF (Tarjeta)', 20000, 1)">+</button></div></div>
+                        <div class="pkg-card" id="card-ff-t-6"><div class="pkg-icon">👑</div><div class="pkg-title">Membresía Semanal</div><div class="pkg-price">3000 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('ff', 'tarjeta', 6, 'Membresía Semanal FF (Tarjeta)', 3000, -1)">-</button><span class="qty-value" id="qty-ff-t-6">0</span><button class="qty-btn" onclick="updateQty('ff', 'tarjeta', 6, 'Membresía Semanal FF (Tarjeta)', 3000, 1)">+</button></div></div>
+                        <div class="pkg-card" id="card-ff-t-7"><div class="pkg-icon">👑</div><div class="pkg-title">Membresía Mensual</div><div class="pkg-price">13000 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('ff', 'tarjeta', 7, 'Membresía Mensual FF (Tarjeta)', 13000, -1)">-</button><span class="qty-value" id="qty-ff-t-7">0</span><button class="qty-btn" onclick="updateQty('ff', 'tarjeta', 7, 'Membresía Mensual FF (Tarjeta)', 13000, 1)">+</button></div></div>
+                    </div>
                 </div>
             </div>
 
-            <!-- ===== BLOQUE BLOOD STRIKE ===== -->
             <div id="game-section-bs" style="display: none;">
-                <div class="packages-grid" id="grid-bs-saldo">
-                    <div class="pkg-card" id="card-bs-s-0"><div class="pkg-icon">🔫</div><div class="pkg-title">105 Oro</div><div class="pkg-price">260 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('bs', 'saldo', 0, '105 Oro BS', 260, -1)">-</button><span class="qty-value" id="qty-bs-s-0">0</span><button class="qty-btn" onclick="updateQty('bs', 'saldo', 0, '105 Oro BS', 260, 1)">+</button></div></div>
-                    <div class="pkg-card" id="card-bs-s-1"><div class="pkg-icon">🔫</div><div class="pkg-title">320 Oro</div><div class="pkg-price">780 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('bs', 'saldo', 1, '320 Oro BS', 780, -1)">-</button><span class="qty-value" id="qty-bs-s-1">0</span><button class="qty-btn" onclick="updateQty('bs', 'saldo', 1, '320 Oro BS', 780, 1)">+</button></div></div>
-                    <div class="pkg-card" id="card-bs-s-2"><div class="pkg-icon">🔫</div><div class="pkg-title">540 Oro</div><div class="pkg-price">1300 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('bs', 'saldo', 2, '540 Oro BS', 1300, -1)">-</button><span class="qty-value" id="qty-bs-s-2">0</span><button class="qty-btn" onclick="updateQty('bs', 'saldo', 2, '540 Oro BS', 1300, 1)">+</button></div></div>
-                    <div class="pkg-card" id="card-bs-s-3"><div class="pkg-icon">🔫</div><div class="pkg-title">1100 Oro</div><div class="pkg-price">2600 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('bs', 'saldo', 3, '1100 Oro BS', 2600, -1)">-</button><span class="qty-value" id="qty-bs-s-3">0</span><button class="qty-btn" onclick="updateQty('bs', 'saldo', 3, '1100 Oro BS', 2600, 1)">+</button></div></div>
-                    <div class="pkg-card" id="card-bs-s-4"><div class="pkg-icon">🔫</div><div class="pkg-title">2260 Oro</div><div class="pkg-price">5200 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('bs', 'saldo', 4, '2260 Oro BS', 5200, -1)">-</button><span class="qty-value" id="qty-bs-s-4">0</span><button class="qty-btn" onclick="updateQty('bs', 'saldo', 4, '2260 Oro BS', 5200, 1)">+</button></div></div>
-                    <div class="pkg-card" id="card-bs-s-5"><span class="badge-popular">Popular</span><div class="pkg-icon">🎖️</div><div class="pkg-title">Strike Pass Elite</div><div class="pkg-price">1070 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('bs', 'saldo', 5, 'Strike Pass Elite BS', 1070, -1)">-</button><span class="qty-value" id="qty-bs-s-5">0</span><button class="qty-btn" onclick="updateQty('bs', 'saldo', 5, 'Strike Pass Elite BS', 1070, 1)">+</button></div></div>
-                    <div class="pkg-card" id="card-bs-s-6"><div class="pkg-icon">🎖️</div><div class="pkg-title">Strike Pass Prem.</div><div class="pkg-price">2430 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('bs', 'saldo', 6, 'Strike Pass Premium BS', 2430, -1)">-</button><span class="qty-value" id="qty-bs-s-6">0</span><button class="qty-btn" onclick="updateQty('bs', 'saldo', 6, 'Strike Pass Premium BS', 2430, 1)">+</button></div></div>
-                    <div class="pkg-card" id="card-bs-s-7"><div class="pkg-icon">🎁</div><div class="pkg-title">Bolsa Suerte</div><div class="pkg-price">275 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('bs', 'saldo', 7, 'Bolsa de la Suerte BS', 275, -1)">-</button><span class="qty-value" id="qty-bs-s-7">0</span><button class="qty-btn" onclick="updateQty('bs', 'saldo', 7, 'Bolsa de la Suerte BS', 275, 1)">+</button></div></div>
-                    <div class="pkg-card" id="card-bs-s-8"><div class="pkg-icon">📈</div><div class="pkg-title">Pase Aumento Nivel</div><div class="pkg-price">540 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('bs', 'saldo', 8, 'Pase Aumento Nivel BS', 540, -1)">-</button><span class="qty-value" id="qty-bs-s-8">0</span><button class="qty-btn" onclick="updateQty('bs', 'saldo', 8, 'Pase Aumento Nivel BS', 540, 1)">+</button></div></div>
-                </div>
+                <div class="maintenance-wrapper" id="maint-wrapper-bs">
+                    <div class="maintenance-overlay" id="maint-overlay-bs" style="display: none;">
+                        <div class="maintenance-icon">🛠️</div>
+                        <div class="maintenance-title">En mantenimiento</div>
+                        <div class="maintenance-desc">🚫 PAUSADO POR MANTENIMIENTO 🚫<br>Volvemos pronto con Blood Strike.</div>
+                    </div>
+                    <div class="packages-grid" id="grid-bs-saldo">
+                        <div class="pkg-card" id="card-bs-s-0"><div class="pkg-icon">🔫</div><div class="pkg-title">105 Oro</div><div class="pkg-price">260 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('bs', 'saldo', 0, '105 Oro BS', 260, -1)">-</button><span class="qty-value" id="qty-bs-s-0">0</span><button class="qty-btn" onclick="updateQty('bs', 'saldo', 0, '105 Oro BS', 260, 1)">+</button></div></div>
+                        <div class="pkg-card" id="card-bs-s-1"><div class="pkg-icon">🔫</div><div class="pkg-title">320 Oro</div><div class="pkg-price">780 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('bs', 'saldo', 1, '320 Oro BS', 780, -1)">-</button><span class="qty-value" id="qty-bs-s-1">0</span><button class="qty-btn" onclick="updateQty('bs', 'saldo', 1, '320 Oro BS', 780, 1)">+</button></div></div>
+                        <div class="pkg-card" id="card-bs-s-2"><div class="pkg-icon">🔫</div><div class="pkg-title">540 Oro</div><div class="pkg-price">1300 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('bs', 'saldo', 2, '540 Oro BS', 1300, -1)">-</button><span class="qty-value" id="qty-bs-s-2">0</span><button class="qty-btn" onclick="updateQty('bs', 'saldo', 2, '540 Oro BS', 1300, 1)">+</button></div></div>
+                        <div class="pkg-card" id="card-bs-s-3"><div class="pkg-icon">🔫</div><div class="pkg-title">1100 Oro</div><div class="pkg-price">2600 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('bs', 'saldo', 3, '1100 Oro BS', 2600, -1)">-</button><span class="qty-value" id="qty-bs-s-3">0</span><button class="qty-btn" onclick="updateQty('bs', 'saldo', 3, '1100 Oro BS', 2600, 1)">+</button></div></div>
+                        <div class="pkg-card" id="card-bs-s-4"><div class="pkg-icon">🔫</div><div class="pkg-title">2260 Oro</div><div class="pkg-price">5200 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('bs', 'saldo', 4, '2260 Oro BS', 5200, -1)">-</button><span class="qty-value" id="qty-bs-s-4">0</span><button class="qty-btn" onclick="updateQty('bs', 'saldo', 4, '2260 Oro BS', 5200, 1)">+</button></div></div>
+                        <div class="pkg-card" id="card-bs-s-5"><span class="badge-popular">Popular</span><div class="pkg-icon">🎖️</div><div class="pkg-title">Strike Pass Elite</div><div class="pkg-price">1070 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('bs', 'saldo', 5, 'Strike Pass Elite BS', 1070, -1)">-</button><span class="qty-value" id="qty-bs-s-5">0</span><button class="qty-btn" onclick="updateQty('bs', 'saldo', 5, 'Strike Pass Elite BS', 1070, 1)">+</button></div></div>
+                        <div class="pkg-card" id="card-bs-s-6"><div class="pkg-icon">🎖️</div><div class="pkg-title">Strike Pass Prem.</div><div class="pkg-price">2430 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('bs', 'saldo', 6, 'Strike Pass Premium BS', 2430, -1)">-</button><span class="qty-value" id="qty-bs-s-6">0</span><button class="qty-btn" onclick="updateQty('bs', 'saldo', 6, 'Strike Pass Premium BS', 2430, 1)">+</button></div></div>
+                        <div class="pkg-card" id="card-bs-s-7"><div class="pkg-icon">🎁</div><div class="pkg-title">Bolsa Suerte</div><div class="pkg-price">275 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('bs', 'saldo', 7, 'Bolsa de la Suerte BS', 275, -1)">-</button><span class="qty-value" id="qty-bs-s-7">0</span><button class="qty-btn" onclick="updateQty('bs', 'saldo', 7, 'Bolsa de la Suerte BS', 275, 1)">+</button></div></div>
+                        <div class="pkg-card" id="card-bs-s-8"><div class="pkg-icon">📈</div><div class="pkg-title">Pase Aumento Nivel</div><div class="pkg-price">540 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('bs', 'saldo', 8, 'Pase Aumento Nivel BS', 540, -1)">-</button><span class="qty-value" id="qty-bs-s-8">0</span><button class="qty-btn" onclick="updateQty('bs', 'saldo', 8, 'Pase Aumento Nivel BS', 540, 1)">+</button></div></div>
+                    </div>
 
-                <div class="packages-grid" id="grid-bs-tarjeta" style="display: none;">
-                    <div class="pkg-card" id="card-bs-t-0"><div class="pkg-icon">🔫</div><div class="pkg-title">105 Oro</div><div class="pkg-price">1100 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('bs', 'tarjeta', 0, '105 Oro BS (Tarjeta)', 1100, -1)">-</button><span class="qty-value" id="qty-bs-t-0">0</span><button class="qty-btn" onclick="updateQty('bs', 'tarjeta', 0, '105 Oro BS (Tarjeta)', 1100, 1)">+</button></div></div>
-                    <div class="pkg-card" id="card-bs-t-1"><div class="pkg-icon">🔫</div><div class="pkg-title">320 Oro</div><div class="pkg-price">3300 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('bs', 'tarjeta', 1, '320 Oro BS (Tarjeta)', 3300, -1)">-</button><span class="qty-value" id="qty-bs-t-1">0</span><button class="qty-btn" onclick="updateQty('bs', 'tarjeta', 1, '320 Oro BS (Tarjeta)', 3300, 1)">+</button></div></div>
-                    <div class="pkg-card" id="card-bs-t-2"><div class="pkg-icon">🔫</div><div class="pkg-title">540 Oro</div><div class="pkg-price">5550 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('bs', 'tarjeta', 2, '540 Oro BS (Tarjeta)', 5550, -1)">-</button><span class="qty-value" id="qty-bs-t-2">0</span><button class="qty-btn" onclick="updateQty('bs', 'tarjeta', 2, '540 Oro BS (Tarjeta)', 5550, 1)">+</button></div></div>
-                    <div class="pkg-card" id="card-bs-t-3"><div class="pkg-icon">🔫</div><div class="pkg-title">1100 Oro</div><div class="pkg-price">11150 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('bs', 'tarjeta', 3, '1100 Oro BS (Tarjeta)', 11150, -1)">-</button><span class="qty-value" id="qty-bs-t-3">0</span><button class="qty-btn" onclick="updateQty('bs', 'tarjeta', 3, '1100 Oro BS (Tarjeta)', 11150, 1)">+</button></div></div>
-                    <div class="pkg-card" id="card-bs-t-4"><div class="pkg-icon">🔫</div><div class="pkg-title">2260 Oro</div><div class="pkg-price">22250 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('bs', 'tarjeta', 4, '2260 Oro BS (Tarjeta)', 22250, -1)">-</button><span class="qty-value" id="qty-bs-t-4">0</span><button class="qty-btn" onclick="updateQty('bs', 'tarjeta', 4, '2260 Oro BS (Tarjeta)', 22250, 1)">+</button></div></div>
-                    <div class="pkg-card" id="card-bs-t-5"><span class="badge-popular">Popular</span><div class="pkg-icon">🎖️</div><div class="pkg-title">Strike Pass Elite</div><div class="pkg-price">4450 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('bs', 'tarjeta', 5, 'Strike Pass Elite BS (Tarjeta)', 4450, -1)">-</button><span class="qty-value" id="qty-bs-t-5">0</span><button class="qty-btn" onclick="updateQty('bs', 'tarjeta', 5, 'Strike Pass Elite BS (Tarjeta)', 4450, 1)">+</button></div></div>
-                    <div class="pkg-card" id="card-bs-t-6"><div class="pkg-icon">🎖️</div><div class="pkg-title">Strike Pass Prem.</div><div class="pkg-price">10050 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('bs', 'tarjeta', 6, 'Strike Pass Premium BS (Tarjeta)', 10050, -1)">-</button><span class="qty-value" id="qty-bs-t-6">0</span><button class="qty-btn" onclick="updateQty('bs', 'tarjeta', 6, 'Strike Pass Premium BS (Tarjeta)', 10050, 1)">+</button></div></div>
-                    <div class="pkg-card" id="card-bs-t-7"><div class="pkg-icon">🎁</div><div class="pkg-title">Bolsa Suerte</div><div class="pkg-price">1100 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('bs', 'tarjeta', 7, 'Bolsa de la Suerte BS (Tarjeta)', 1100, -1)">-</button><span class="qty-value" id="qty-bs-t-7">0</span><button class="qty-btn" onclick="updateQty('bs', 'tarjeta', 7, 'Bolsa de la Suerte BS (Tarjeta)', 1100, 1)">+</button></div></div>
-                    <div class="pkg-card" id="card-bs-t-8"><div class="pkg-icon">📈</div><div class="pkg-title">Pase Aumento Nivel</div><div class="pkg-price">2200 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('bs', 'tarjeta', 8, 'Pase Aumento Nivel BS (Tarjeta)', 2200, -1)">-</button><span class="qty-value" id="qty-bs-t-8">0</span><button class="qty-btn" onclick="updateQty('bs', 'tarjeta', 8, 'Pase Aumento Nivel BS (Tarjeta)', 2200, 1)">+</button></div></div>
+                    <div class="packages-grid" id="grid-bs-tarjeta" style="display: none;">
+                        <div class="pkg-card" id="card-bs-t-0"><div class="pkg-icon">🔫</div><div class="pkg-title">105 Oro</div><div class="pkg-price">1100 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('bs', 'tarjeta', 0, '105 Oro BS (Tarjeta)', 1100, -1)">-</button><span class="qty-value" id="qty-bs-t-0">0</span><button class="qty-btn" onclick="updateQty('bs', 'tarjeta', 0, '105 Oro BS (Tarjeta)', 1100, 1)">+</button></div></div>
+                        <div class="pkg-card" id="card-bs-t-1"><div class="pkg-icon">🔫</div><div class="pkg-title">320 Oro</div><div class="pkg-price">3300 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('bs', 'tarjeta', 1, '320 Oro BS (Tarjeta)', 3300, -1)">-</button><span class="qty-value" id="qty-bs-t-1">0</span><button class="qty-btn" onclick="updateQty('bs', 'tarjeta', 1, '320 Oro BS (Tarjeta)', 3300, 1)">+</button></div></div>
+                        <div class="pkg-card" id="card-bs-t-2"><div class="pkg-icon">🔫</div><div class="pkg-title">540 Oro</div><div class="pkg-price">5550 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('bs', 'tarjeta', 2, '540 Oro BS (Tarjeta)', 5550, -1)">-</button><span class="qty-value" id="qty-bs-t-2">0</span><button class="qty-btn" onclick="updateQty('bs', 'tarjeta', 2, '540 Oro BS (Tarjeta)', 5550, 1)">+</button></div></div>
+                        <div class="pkg-card" id="card-bs-t-3"><div class="pkg-icon">🔫</div><div class="pkg-title">1100 Oro</div><div class="pkg-price">11150 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('bs', 'tarjeta', 3, '1100 Oro BS (Tarjeta)', 11150, -1)">-</button><span class="qty-value" id="qty-bs-t-3">0</span><button class="qty-btn" onclick="updateQty('bs', 'tarjeta', 3, '1100 Oro BS (Tarjeta)', 11150, 1)">+</button></div></div>
+                        <div class="pkg-card" id="card-bs-t-4"><div class="pkg-icon">🔫</div><div class="pkg-title">2260 Oro</div><div class="pkg-price">22250 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('bs', 'tarjeta', 4, '2260 Oro BS (Tarjeta)', 22250, -1)">-</button><span class="qty-value" id="qty-bs-t-4">0</span><button class="qty-btn" onclick="updateQty('bs', 'tarjeta', 4, '2260 Oro BS (Tarjeta)', 22250, 1)">+</button></div></div>
+                        <div class="pkg-card" id="card-bs-t-5"><span class="badge-popular">Popular</span><div class="pkg-icon">🎖️</div><div class="pkg-title">Strike Pass Elite</div><div class="pkg-price">4450 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('bs', 'tarjeta', 5, 'Strike Pass Elite BS (Tarjeta)', 4450, -1)">-</button><span class="qty-value" id="qty-bs-t-5">0</span><button class="qty-btn" onclick="updateQty('bs', 'tarjeta', 5, 'Strike Pass Elite BS (Tarjeta)', 4450, 1)">+</button></div></div>
+                        <div class="pkg-card" id="card-bs-t-6"><div class="pkg-icon">🎖️</div><div class="pkg-title">Strike Pass Prem.</div><div class="pkg-price">10050 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('bs', 'tarjeta', 6, 'Strike Pass Premium BS (Tarjeta)', 10050, -1)">-</button><span class="qty-value" id="qty-bs-t-6">0</span><button class="qty-btn" onclick="updateQty('bs', 'tarjeta', 6, 'Strike Pass Premium BS (Tarjeta)', 10050, 1)">+</button></div></div>
+                        <div class="pkg-card" id="card-bs-t-7"><div class="pkg-icon">🎁</div><div class="pkg-title">Bolsa Suerte</div><div class="pkg-price">1100 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('bs', 'tarjeta', 7, 'Bolsa de la Suerte BS (Tarjeta)', 1100, -1)">-</button><span class="qty-value" id="qty-bs-t-7">0</span><button class="qty-btn" onclick="updateQty('bs', 'tarjeta', 7, 'Bolsa de la Suerte BS (Tarjeta)', 1100, 1)">+</button></div></div>
+                        <div class="pkg-card" id="card-bs-t-8"><div class="pkg-icon">📈</div><div class="pkg-title">Pase Aumento Nivel</div><div class="pkg-price">2200 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('bs', 'tarjeta', 8, 'Pase Aumento Nivel BS (Tarjeta)', 2200, -1)">-</button><span class="qty-value" id="qty-bs-t-8">0</span><button class="qty-btn" onclick="updateQty('bs', 'tarjeta', 8, 'Pase Aumento Nivel BS (Tarjeta)', 2200, 1)">+</button></div></div>
+                    </div>
                 </div>
             </div>
 
-            <!-- ===== BLOQUE MOBILE LEGENDS SERVIDOR EE.UU (PAUSADO POR MANTENIMIENTO) ===== -->
             <div id="game-section-ml-usa" style="display: none;">
                 <div class="maintenance-wrapper">
-                    <div class="maintenance-overlay">
+                    <div class="maintenance-overlay" id="maint-overlay-ml-usa">
                         <div class="maintenance-icon">🛠️</div>
                         <div class="maintenance-title">En mantenimiento</div>
                         <div class="maintenance-desc">
@@ -1032,30 +507,35 @@
                 </div>
             </div>
 
-            <!-- ===== BLOQUE MOBILE LEGENDS SERVIDOR GENERAL (PRECIOS ACTUALIZADOS) ===== -->
             <div id="game-section-ml-gen" style="display: none;">
-                <div class="packages-grid" id="grid-ml-gen-saldo">
-                    <div class="pkg-card" id="card-ml-gen-s-0"><div class="pkg-icon">⚔️</div><div class="pkg-title">55 Diamantes</div><div class="pkg-price">270 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('ml-gen', 'saldo', 0, '55 Diamantes ML General', 270, -1)">-</button><span class="qty-value" id="qty-ml-gen-s-0">0</span><button class="qty-btn" onclick="updateQty('ml-gen', 'saldo', 0, '55 Diamantes ML General', 270, 1)">+</button></div></div>
-                    <div class="pkg-card" id="card-ml-gen-s-1"><div class="pkg-icon">⚔️</div><div class="pkg-title">86 Diamantes</div><div class="pkg-price">420 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('ml-gen', 'saldo', 1, '86 Diamantes ML General', 420, -1)">-</button><span class="qty-value" id="qty-ml-gen-s-1">0</span><button class="qty-btn" onclick="updateQty('ml-gen', 'saldo', 1, '86 Diamantes ML General', 420, 1)">+</button></div></div>
-                    <div class="pkg-card" id="card-ml-gen-s-2"><div class="pkg-icon">⚔️</div><div class="pkg-title">172 Diamantes</div><div class="pkg-price">840 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('ml-gen', 'saldo', 2, '172 Diamantes ML General', 840, -1)">-</button><span class="qty-value" id="qty-ml-gen-s-2">0</span><button class="qty-btn" onclick="updateQty('ml-gen', 'saldo', 2, '172 Diamantes ML General', 840, 1)">+</button></div></div>
-                    <div class="pkg-card" id="card-ml-gen-s-3"><div class="pkg-icon">⚔️</div><div class="pkg-title">257 Diamantes</div><div class="pkg-price">1255 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('ml-gen', 'saldo', 3, '257 Diamantes ML General', 1255, -1)">-</button><span class="qty-value" id="qty-ml-gen-s-3">0</span><button class="qty-btn" onclick="updateQty('ml-gen', 'saldo', 3, '257 Diamantes ML General', 1255, 1)">+</button></div></div>
-                    <div class="pkg-card" id="card-ml-gen-s-4"><div class="pkg-icon">⚔️</div><div class="pkg-title">706 Diamantes</div><div class="pkg-price">3970 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('ml-gen', 'saldo', 4, '706 Diamantes ML General', 3970, -1)">-</button><span class="qty-value" id="qty-ml-gen-s-4">0</span><button class="qty-btn" onclick="updateQty('ml-gen', 'saldo', 4, '706 Diamantes ML General', 3970, 1)">+</button></div></div>
-                    <div class="pkg-card" id="card-ml-gen-s-5"><div class="pkg-icon">⚔️</div><div class="pkg-title">1412 Diamantes</div><div class="pkg-price">7910 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('ml-gen', 'saldo', 5, '1412 Diamantes ML General', 7910, -1)">-</button><span class="qty-value" id="qty-ml-gen-s-5">0</span><button class="qty-btn" onclick="updateQty('ml-gen', 'saldo', 5, '1412 Diamantes ML General', 7910, 1)">+</button></div></div>
-                    <div class="pkg-card" id="card-ml-gen-s-6"><span class="badge-popular">Popular</span><div class="pkg-icon">👑</div><div class="pkg-title">Pase Semanal General</div><div class="pkg-price">550 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('ml-gen', 'saldo', 6, 'Pase Semanal ML General', 550, -1)">-</button><span class="qty-value" id="qty-ml-gen-s-6">0</span><button class="qty-btn" onclick="updateQty('ml-gen', 'saldo', 6, 'Pase Semanal ML General', 550, 1)">+</button></div></div>
-                </div>
+                <div class="maintenance-wrapper" id="maint-wrapper-ml-gen">
+                    <div class="maintenance-overlay" id="maint-overlay-ml-gen" style="display: none;">
+                        <div class="maintenance-icon">🛠️</div>
+                        <div class="maintenance-title">En mantenimiento</div>
+                        <div class="maintenance-desc">🚫 PAUSADO POR MANTENIMIENTO 🚫<br>Volvemos pronto con Mobile Legends General.</div>
+                    </div>
+                    <div class="packages-grid" id="grid-ml-gen-saldo">
+                        <div class="pkg-card" id="card-ml-gen-s-0"><div class="pkg-icon">⚔️</div><div class="pkg-title">55 Diamantes</div><div class="pkg-price">270 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('ml-gen', 'saldo', 0, '55 Diamantes ML General', 270, -1)">-</button><span class="qty-value" id="qty-ml-gen-s-0">0</span><button class="qty-btn" onclick="updateQty('ml-gen', 'saldo', 0, '55 Diamantes ML General', 270, 1)">+</button></div></div>
+                        <div class="pkg-card" id="card-ml-gen-s-1"><div class="pkg-icon">⚔️</div><div class="pkg-title">86 Diamantes</div><div class="pkg-price">420 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('ml-gen', 'saldo', 1, '86 Diamantes ML General', 420, -1)">-</button><span class="qty-value" id="qty-ml-gen-s-1">0</span><button class="qty-btn" onclick="updateQty('ml-gen', 'saldo', 1, '86 Diamantes ML General', 420, 1)">+</button></div></div>
+                        <div class="pkg-card" id="card-ml-gen-s-2"><div class="pkg-icon">⚔️</div><div class="pkg-title">172 Diamantes</div><div class="pkg-price">840 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('ml-gen', 'saldo', 2, '172 Diamantes ML General', 840, -1)">-</button><span class="qty-value" id="qty-ml-gen-s-2">0</span><button class="qty-btn" onclick="updateQty('ml-gen', 'saldo', 2, '172 Diamantes ML General', 840, 1)">+</button></div></div>
+                        <div class="pkg-card" id="card-ml-gen-s-3"><div class="pkg-icon">⚔️</div><div class="pkg-title">257 Diamantes</div><div class="pkg-price">1255 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('ml-gen', 'saldo', 3, '257 Diamantes ML General', 1255, -1)">-</button><span class="qty-value" id="qty-ml-gen-s-3">0</span><button class="qty-btn" onclick="updateQty('ml-gen', 'saldo', 3, '257 Diamantes ML General', 1255, 1)">+</button></div></div>
+                        <div class="pkg-card" id="card-ml-gen-s-4"><div class="pkg-icon">⚔️</div><div class="pkg-title">706 Diamantes</div><div class="pkg-price">3970 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('ml-gen', 'saldo', 4, '706 Diamantes ML General', 3970, -1)">-</button><span class="qty-value" id="qty-ml-gen-s-4">0</span><button class="qty-btn" onclick="updateQty('ml-gen', 'saldo', 4, '706 Diamantes ML General', 3970, 1)">+</button></div></div>
+                        <div class="pkg-card" id="card-ml-gen-s-5"><div class="pkg-icon">⚔️</div><div class="pkg-title">1412 Diamantes</div><div class="pkg-price">7910 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('ml-gen', 'saldo', 5, '1412 Diamantes ML General', 7910, -1)">-</button><span class="qty-value" id="qty-ml-gen-s-5">0</span><button class="qty-btn" onclick="updateQty('ml-gen', 'saldo', 5, '1412 Diamantes ML General', 7910, 1)">+</button></div></div>
+                        <div class="pkg-card" id="card-ml-gen-s-6"><span class="badge-popular">Popular</span><div class="pkg-icon">👑</div><div class="pkg-title">Pase Semanal General</div><div class="pkg-price">550 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('ml-gen', 'saldo', 6, 'Pase Semanal ML General', 550, -1)">-</button><span class="qty-value" id="qty-ml-gen-s-6">0</span><button class="qty-btn" onclick="updateQty('ml-gen', 'saldo', 6, 'Pase Semanal ML General', 550, 1)">+</button></div></div>
+                    </div>
 
-                <div class="packages-grid" id="grid-ml-gen-tarjeta" style="display: none;">
-                    <div class="pkg-card" id="card-ml-gen-t-0"><div class="pkg-icon">⚔️</div><div class="pkg-title">55 Diamantes</div><div class="pkg-price">1200 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('ml-gen', 'tarjeta', 0, '55 Diamantes ML General (Tarjeta)', 1200, -1)">-</button><span class="qty-value" id="qty-ml-gen-t-0">0</span><button class="qty-btn" onclick="updateQty('ml-gen', 'tarjeta', 0, '55 Diamantes ML General (Tarjeta)', 1200, 1)">+</button></div></div>
-                    <div class="pkg-card" id="card-ml-gen-t-1"><div class="pkg-icon">⚔️</div><div class="pkg-title">86 Diamantes</div><div class="pkg-price">1890 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('ml-gen', 'tarjeta', 1, '86 Diamantes ML General (Tarjeta)', 1890, -1)">-</button><span class="qty-value" id="qty-ml-gen-t-1">0</span><button class="qty-btn" onclick="updateQty('ml-gen', 'tarjeta', 1, '86 Diamantes ML General (Tarjeta)', 1890, 1)">+</button></div></div>
-                    <div class="pkg-card" id="card-ml-gen-t-2"><div class="pkg-icon">⚔️</div><div class="pkg-title">172 Diamantes</div><div class="pkg-price">3785 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('ml-gen', 'tarjeta', 2, '172 Diamantes ML General (Tarjeta)', 3785, -1)">-</button><span class="qty-value" id="qty-ml-gen-t-2">0</span><button class="qty-btn" onclick="updateQty('ml-gen', 'tarjeta', 2, '172 Diamantes ML General (Tarjeta)', 3785, 1)">+</button></div></div>
-                    <div class="pkg-card" id="card-ml-gen-t-3"><div class="pkg-icon">⚔️</div><div class="pkg-title">257 Diamantes</div><div class="pkg-price">5645 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('ml-gen', 'tarjeta', 3, '257 Diamantes ML General (Tarjeta)', 5645, -1)">-</button><span class="qty-value" id="qty-ml-gen-t-3">0</span><button class="qty-btn" onclick="updateQty('ml-gen', 'tarjeta', 3, '257 Diamantes ML General (Tarjeta)', 5645, 1)">+</button></div></div>
-                    <div class="pkg-card" id="card-ml-gen-t-4"><div class="pkg-icon">⚔️</div><div class="pkg-title">706 Diamantes</div><div class="pkg-price">17900 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('ml-gen', 'tarjeta', 4, '706 Diamantes ML General (Tarjeta)', 17900, -1)">-</button><span class="qty-value" id="qty-ml-gen-t-4">0</span><button class="qty-btn" onclick="updateQty('ml-gen', 'tarjeta', 4, '706 Diamantes ML General (Tarjeta)', 17900, 1)">+</button></div></div>
-                    <div class="pkg-card" id="card-ml-gen-t-5"><div class="pkg-icon">⚔️</div><div class="pkg-title">1412 Diamantes</div><div class="pkg-price">35660 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('ml-gen', 'tarjeta', 5, '1412 Diamantes ML General (Tarjeta)', 35660, -1)">-</button><span class="qty-value" id="qty-ml-gen-t-5">0</span><button class="qty-btn" onclick="updateQty('ml-gen', 'tarjeta', 5, '1412 Diamantes ML General (Tarjeta)', 35660, 1)">+</button></div></div>
-                    <div class="pkg-card" id="card-ml-gen-t-6"><span class="badge-popular">Popular</span><div class="pkg-icon">👑</div><div class="pkg-title">Pase Semanal General</div><div class="pkg-price">2470 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('ml-gen', 'tarjeta', 6, 'Pase Semanal ML General (Tarjeta)', 2470, -1)">-</button><span class="qty-value" id="qty-ml-gen-t-6">0</span><button class="qty-btn" onclick="updateQty('ml-gen', 'tarjeta', 6, 'Pase Semanal ML General (Tarjeta)', 2470, 1)">+</button></div></div>
+                    <div class="packages-grid" id="grid-ml-gen-tarjeta" style="display: none;">
+                        <div class="pkg-card" id="card-ml-gen-t-0"><div class="pkg-icon">⚔️</div><div class="pkg-title">55 Diamantes</div><div class="pkg-price">1200 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('ml-gen', 'tarjeta', 0, '55 Diamantes ML General (Tarjeta)', 1200, -1)">-</button><span class="qty-value" id="qty-ml-gen-t-0">0</span><button class="qty-btn" onclick="updateQty('ml-gen', 'tarjeta', 0, '55 Diamantes ML General (Tarjeta)', 1200, 1)">+</button></div></div>
+                        <div class="pkg-card" id="card-ml-gen-t-1"><div class="pkg-icon">⚔️</div><div class="pkg-title">86 Diamantes</div><div class="pkg-price">1890 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('ml-gen', 'tarjeta', 1, '86 Diamantes ML General (Tarjeta)', 1890, -1)">-</button><span class="qty-value" id="qty-ml-gen-t-1">0</span><button class="qty-btn" onclick="updateQty('ml-gen', 'tarjeta', 1, '86 Diamantes ML General (Tarjeta)', 1890, 1)">+</button></div></div>
+                        <div class="pkg-card" id="card-ml-gen-t-2"><div class="pkg-icon">⚔️</div><div class="pkg-title">172 Diamantes</div><div class="pkg-price">3785 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('ml-gen', 'tarjeta', 2, '172 Diamantes ML General (Tarjeta)', 3785, -1)">-</button><span class="qty-value" id="qty-ml-gen-t-2">0</span><button class="qty-btn" onclick="updateQty('ml-gen', 'tarjeta', 2, '172 Diamantes ML General (Tarjeta)', 3785, 1)">+</button></div></div>
+                        <div class="pkg-card" id="card-ml-gen-t-3"><div class="pkg-icon">⚔️</div><div class="pkg-title">257 Diamantes</div><div class="pkg-price">5645 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('ml-gen', 'tarjeta', 3, '257 Diamantes ML General (Tarjeta)', 5645, -1)">-</button><span class="qty-value" id="qty-ml-gen-t-3">0</span><button class="qty-btn" onclick="updateQty('ml-gen', 'tarjeta', 3, '257 Diamantes ML General (Tarjeta)', 5645, 1)">+</button></div></div>
+                        <div class="pkg-card" id="card-ml-gen-t-4"><div class="pkg-icon">⚔️</div><div class="pkg-title">706 Diamantes</div><div class="pkg-price">17900 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('ml-gen', 'tarjeta', 4, '706 Diamantes ML General (Tarjeta)', 17900, -1)">-</button><span class="qty-value" id="qty-ml-gen-t-4">0</span><button class="qty-btn" onclick="updateQty('ml-gen', 'tarjeta', 4, '706 Diamantes ML General (Tarjeta)', 17900, 1)">+</button></div></div>
+                        <div class="pkg-card" id="card-ml-gen-t-5"><div class="pkg-icon">⚔️</div><div class="pkg-title">1412 Diamantes</div><div class="pkg-price">35660 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('ml-gen', 'tarjeta', 5, '1412 Diamantes ML General (Tarjeta)', 35660, -1)">-</button><span class="qty-value" id="qty-ml-gen-t-5">0</span><button class="qty-btn" onclick="updateQty('ml-gen', 'tarjeta', 5, '1412 Diamantes ML General (Tarjeta)', 35660, 1)">+</button></div></div>
+                        <div class="pkg-card" id="card-ml-gen-t-6"><span class="badge-popular">Popular</span><div class="pkg-icon">👑</div><div class="pkg-title">Pase Semanal General</div><div class="pkg-price">2470 CUP</div><div class="quantity-control"><button class="qty-btn" onclick="updateQty('ml-gen', 'tarjeta', 6, 'Pase Semanal ML General (Tarjeta)', 2470, -1)">-</button><span class="qty-value" id="qty-ml-gen-t-6">0</span><button class="qty-btn" onclick="updateQty('ml-gen', 'tarjeta', 6, 'Pase Semanal ML General (Tarjeta)', 2470, 1)">+</button></div></div>
+                    </div>
                 </div>
             </div>
 
-            <!-- Resumen de selección -->
             <div class="order-summary" id="resumen-seccion">
                 <div class="summary-title"><i class="fa-solid fa-cart-shopping"></i> Resumen Total:</div>
                 <div id="summary-text" style="color: var(--text-muted); font-size: 0.85rem;">Ningún paquete seleccionado.</div>
@@ -1069,12 +549,10 @@
             </div>
         </section>
 
-        <!-- Botón de Envío -->
         <button class="btn-order" onclick="sendOrder()">
             <i class="fa-brands fa-whatsapp" style="font-size: 1.4rem;"></i> Pedir por WhatsApp
         </button>
 
-        <!-- SECCIÓN DE COMUNIDAD -->
         <div class="community-card">
             <div class="community-img-container">
                 <img src="gamers.jpg" alt="Comunidad Oficial" onerror="this.src='https://images.unsplash.com/photo-1542751371-adc38448a05e?w=500&auto=format&fit=crop&q=60'">
@@ -1102,31 +580,17 @@
         let cart = {};
         let ultimaCombinacionCalculada = null;
         let deferredInstallPrompt = null;
+        let serverStatus = { ff: true, bs: true, 'ml-gen': true, 'ml-usa': false };
 
-        function isIosDevice() {
-            return /iphone|ipad|ipod/i.test(window.navigator.userAgent);
-        }
-
-        function isRunningStandalone() {
-            return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-        }
-
+        function isIosDevice() { return /iphone|ipad|ipod/i.test(window.navigator.userAgent); }
+        function isRunningStandalone() { return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true; }
         function updateInstallButtonVisibility() {
             const bar = document.getElementById('installAppBar');
-            if (bar && isRunningStandalone()) {
-                bar.style.display = 'none';
-            }
+            if (bar && isRunningStandalone()) bar.style.display = 'none';
         }
 
-        window.addEventListener('beforeinstallprompt', (e) => {
-            e.preventDefault();
-            deferredInstallPrompt = e;
-        });
-
-        window.addEventListener('appinstalled', () => {
-            deferredInstallPrompt = null;
-            updateInstallButtonVisibility();
-        });
+        window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredInstallPrompt = e; });
+        window.addEventListener('appinstalled', () => { deferredInstallPrompt = null; updateInstallButtonVisibility(); });
 
         function openInstallModal(mode) {
             const modal = document.getElementById('installModal');
@@ -1151,7 +615,6 @@
                 `;
                 tip.innerHTML = `💡 <b>¿Abriste el enlace desde WhatsApp, TikTok o Instagram?</b> Toca los tres puntos (<b>•••</b>) o el ícono del navegador para abrir en <b>Safari</b> primero; ahí siempre aparece <b>Agregar a inicio</b>.`;
             }
-
             if (modal) modal.classList.add('show');
         }
 
@@ -1161,26 +624,14 @@
         }
 
         async function handleInstallClick() {
-            if (isIosDevice()) {
-                openInstallModal('ios');
-                return;
-            }
-
-            if (deferredInstallPrompt) {
-                deferredInstallPrompt.prompt();
-                await deferredInstallPrompt.userChoice;
-                deferredInstallPrompt = null;
-                return;
-            }
-
+            if (isIosDevice()) { openInstallModal('ios'); return; }
+            if (deferredInstallPrompt) { deferredInstallPrompt.prompt(); await deferredInstallPrompt.userChoice; deferredInstallPrompt = null; return; }
             openInstallModal('android_fallback');
         }
 
         function registerServiceWorker() {
             if ('serviceWorker' in navigator) {
-                window.addEventListener('load', () => {
-                    navigator.serviceWorker.register('./sw.js').catch(() => {});
-                });
+                window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
             }
         }
 
@@ -1192,11 +643,77 @@
             } catch (error) {}
         }
 
+        function aplicarEstadoServidores() {
+            try {
+                const saved = JSON.parse(localStorage.getItem('diamantes_server_status'));
+                serverStatus = Object.assign({ ff: true, bs: true, 'ml-gen': true, 'ml-usa': false }, saved || {});
+            } catch (e) {}
+
+            ['ff', 'bs', 'ml-gen', 'ml-usa'].forEach(key => {
+                const overlay = document.getElementById(`maint-overlay-${key}`);
+                if (overlay) overlay.style.display = serverStatus[key] === false ? 'flex' : 'none';
+            });
+
+            const usaBtn = document.getElementById('stab-ml-usa');
+            if (usaBtn) {
+                const usaActive = serverStatus['ml-usa'] !== false;
+                usaBtn.innerHTML = usaActive ? '🇺🇸 SERVIDOR EE.UU' : '🇺🇸 SERVIDOR EE.UU (🚫 PAUSADO)';
+                usaBtn.style.color = usaActive ? '' : '#ff6b6b';
+            }
+        }
+
+        function aplicarPreciosGuardados() {
+            let customPrices = null;
+            try {
+                customPrices = JSON.parse(localStorage.getItem('diamantes_custom_prices'));
+            } catch (e) { customPrices = null; }
+            if (!customPrices) return;
+
+            const config = [
+                { game: 'ff', pay: 'saldo', prefix: 's', suffix: 'FF' },
+                { game: 'ff', pay: 'tarjeta', prefix: 't', suffix: 'FF (Tarjeta)' },
+                { game: 'bs', pay: 'saldo', prefix: 's', suffix: 'BS' },
+                { game: 'bs', pay: 'tarjeta', prefix: 't', suffix: 'BS (Tarjeta)' },
+                { game: 'ml-gen', pay: 'saldo', prefix: 's', suffix: 'ML General' },
+                { game: 'ml-gen', pay: 'tarjeta', prefix: 't', suffix: 'ML General (Tarjeta)' }
+            ];
+
+            config.forEach(cfg => {
+                const prices = customPrices?.[cfg.game]?.[cfg.pay];
+                if (!Array.isArray(prices)) return;
+
+                prices.forEach((newPrice, idx) => {
+                    const priceNum = Math.max(0, parseInt(newPrice) || 0);
+                    const card = document.getElementById(`card-${cfg.game}-${cfg.prefix}-${idx}`);
+                    if (!card) return;
+
+                    const titleEl = card.querySelector('.pkg-title');
+                    const priceEl = card.querySelector('.pkg-price');
+                    const btns = card.querySelectorAll('.qty-btn');
+
+                    if (priceEl) priceEl.innerText = `${priceNum} CUP`;
+                    const titleText = titleEl ? titleEl.innerText.trim() : '';
+                    const fullName = `${titleText} ${cfg.suffix}`.trim();
+
+                    if (btns[0]) btns[0].setAttribute('onclick', `updateQty('${cfg.game}', '${cfg.pay}', ${idx}, '${fullName}', ${priceNum}, -1)`);
+                    if (btns[1]) btns[1].setAttribute('onclick', `updateQty('${cfg.game}', '${cfg.pay}', ${idx}, '${fullName}', ${priceNum}, 1)`);
+                });
+            });
+
+            ultimaCombinacionCalculada = null;
+            if (document.getElementById('calculatorCardContainer')?.classList.contains('open') &&
+                document.getElementById('calcValueInput')?.value.trim() !== '') {
+                ejecutarCalculadoraInteligente();
+            }
+        }
+
         registerServiceWorker();
 
         window.addEventListener('DOMContentLoaded', () => {
             registrarVisita();
             updateInstallButtonVisibility();
+            aplicarEstadoServidores();
+            aplicarPreciosGuardados();
 
             const savedImages = JSON.parse(localStorage.getItem('diamantes_game_covers')) || {};
             if (savedImages.ff) document.getElementById('img-cover-ff').src = savedImages.ff;
@@ -1359,7 +876,7 @@
         function updateMlPlaceholder() {
             const serverInput = document.getElementById('server-id');
             if (currentMlServer === 'usa') {
-                serverInput.placeholder = 'Server EE.UU en Mantenimiento';
+                serverInput.placeholder = serverStatus['ml-usa'] === false ? 'Server EE.UU en Mantenimiento' : 'Ej: 5001 (EE.UU)';
             } else {
                 serverInput.placeholder = 'Ej: 1234 (General)';
             }
@@ -1388,9 +905,7 @@
             document.getElementById('game-section-ml-gen').style.display = 'none';
 
             let activeTarget = currentGame;
-            if (currentGame === 'ml') {
-                activeTarget = (currentMlServer === 'usa') ? 'ml-usa' : 'ml-gen';
-            }
+            if (currentGame === 'ml') activeTarget = (currentMlServer === 'usa') ? 'ml-usa' : 'ml-gen';
 
             document.getElementById(`game-section-${activeTarget}`).style.display = 'block';
             let targetGrid = document.getElementById(`grid-${activeTarget}-${currentPay}`);
@@ -1398,8 +913,8 @@
         }
 
         function updateQty(game, payType, index, name, unitPrice, change) {
-            if (game === 'ml-usa') {
-                alert("⚠️ El servidor EE.UU se encuentra pausado por mantenimiento. Por favor usa el Servidor General.");
+            if (serverStatus[game] === false) {
+                alert("⚠️ Esta opción se encuentra pausada por mantenimiento en este momento.");
                 return;
             }
 
@@ -1410,10 +925,7 @@
 
             let newQty = cart[key].qty + change;
             if (newQty < 0) newQty = 0;
-            if (newQty > 10) {
-                alert("¡Máximo 10 unidades por opción en un mismo pedido!");
-                return;
-            }
+            if (newQty > 10) { alert("¡Máximo 10 unidades por opción en un mismo pedido!"); return; }
 
             cart[key].qty = newQty;
             if (cart[key].qty === 0) delete cart[key];
@@ -1477,9 +989,12 @@
                 return;
             }
 
-            if (currentGame === 'ml' && currentMlServer === 'usa') {
+            let activeTarget = currentGame;
+            if (currentGame === 'ml') activeTarget = (currentMlServer === 'usa') ? 'ml-usa' : 'ml-gen';
+
+            if (serverStatus[activeTarget] === false) {
                 resultDiv.style.display = 'block';
-                resultDiv.innerHTML = `<span style="color: #ff6b6b; font-weight: 600;">🚫 Servidor EE.UU pausado por mantenimiento. Selecciona el Servidor General para calcular.</span>`;
+                resultDiv.innerHTML = `<span style="color: #ff6b6b; font-weight: 600;">🚫 Esta opción está pausada por mantenimiento. Cambia de juego o servidor para calcular.</span>`;
                 return;
             }
 
@@ -1494,11 +1009,7 @@
                 return;
             }
 
-            let activeTarget = currentGame;
-            if (currentGame === 'ml') activeTarget = (currentMlServer === 'usa') ? 'ml-usa' : 'ml-gen';
-
-            const gridId = `grid-${activeTarget}-${metodoCalc}`;
-            const grid = document.getElementById(gridId);
+            const grid = document.getElementById(`grid-${activeTarget}-${metodoCalc}`);
             if (!grid) return;
 
             const pkgCards = grid.querySelectorAll('.pkg-card');
@@ -1648,14 +1159,11 @@
 
             if (!playerId) { alert("Por favor, ingresa tu ID de jugador."); return; }
             if (currentGame === 'ml') {
-                if (currentMlServer === 'usa') {
+                if (currentMlServer === 'usa' && serverStatus['ml-usa'] === false) {
                     alert("🚫 El servidor EE.UU se encuentra pausado por mantenimiento. Por favor selecciona el Servidor General.");
                     return;
                 }
-                if (!serverId) {
-                    alert("Por favor, ingresa tu Server ID de Mobile Legends.");
-                    return;
-                }
+                if (!serverId) { alert("Por favor, ingresa tu Server ID de Mobile Legends."); return; }
             }
             if (currentGame !== 'ml' && !playerName) { alert("Por favor, ingresa tu Nombre/Apodo del juego."); return; }
 
@@ -1670,7 +1178,7 @@
             let gameNames = { 
                 'ff': 'Free Fire', 
                 'bs': 'Blood Strike', 
-                'ml': 'Mobile Legends (Servidor General)' 
+                'ml': currentMlServer === 'usa' ? 'Mobile Legends (Servidor EE.UU)' : 'Mobile Legends (Servidor General)' 
             };
 
             keys.forEach(k => {
