@@ -31,6 +31,7 @@
             padding-bottom: 80px;
         }
 
+        /* Pantalla de Login */
         #auth-screen {
             position: fixed; inset: 0; background: rgba(10, 12, 22, 0.98); z-index: 99999;
             display: flex; align-items: center; justify-content: center; padding: 20px; backdrop-filter: blur(15px);
@@ -68,6 +69,14 @@
             padding: 22px; margin-bottom: 20px; backdrop-filter: blur(12px); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
         }
 
+        .section-header {
+            display: flex; align-items: center; gap: 10px; font-family: 'Orbitron', sans-serif;
+            font-size: 1rem; color: #fff; margin-bottom: 18px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); padding-bottom: 10px;
+        }
+
+        .section-header i { color: var(--primary); }
+
+        /* ESTILOS DEL ACORDEÓN PLEGABLE */
         .accordion-card {
             background: linear-gradient(135deg, rgba(22, 27, 46, 0.9), rgba(10, 12, 22, 0.95));
             border: 1px solid rgba(0, 240, 255, 0.4);
@@ -114,7 +123,10 @@
 
         .form-control:focus { border-color: var(--primary); box-shadow: 0 0 10px rgba(0, 240, 255, 0.3); }
 
-        input[type="file"] { padding: 8px; cursor: pointer; }
+        /* Estilo input de archivo (Galería) */
+        input[type="file"] {
+            padding: 8px; cursor: pointer;
+        }
         input[type="file"]::file-selector-button {
             background: var(--primary); color: var(--bg-dark); border: none; padding: 6px 12px;
             border-radius: 6px; font-weight: 700; cursor: pointer; margin-right: 10px; transition: 0.2s;
@@ -140,6 +152,7 @@
         }
         .btn-cancel:hover { background: rgba(255, 255, 255, 0.2); }
 
+        /* Lista de elementos activos */
         .admin-item {
             background: rgba(10, 12, 22, 0.6); border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 12px; padding: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px;
@@ -193,6 +206,7 @@
 </head>
 <body>
 
+    <!-- Pantalla de Contraseña -->
     <div id="auth-screen">
         <div class="auth-card">
             <div class="auth-icon"><i class="fa-solid fa-lock"></i></div>
@@ -215,6 +229,7 @@
 
         <div id="alertSuccess" class="alert-success">¡Cambios guardados con éxito! ✅</div>
 
+        <!-- TARJETA DE CONTADOR DE VISITAS -->
         <div style="background: linear-gradient(135deg, #1f2937, #111827); border: 1px solid #374151; border-radius: 18px; padding: 18px 22px; color: white; margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 10px 30px rgba(0,0,0,0.4);">
             <div>
                 <p style="margin: 0; font-size: 0.8rem; color: #9ca3af; text-transform: uppercase; font-weight: bold; letter-spacing: 0.5px;">👁️ Visitas Totales a la Web</p>
@@ -225,6 +240,7 @@
             </div>
         </div>
 
+        <!-- MENÚ PLEGABLE (OCULTO POR DEFECTO): PORTADAS DE LOS JUEGOS -->
         <div class="accordion-card" id="coversAccordionCard">
             <button type="button" class="accordion-toggle-btn" onclick="togglePortadasMenu()">
                 <span><i class="fa-solid fa-image" style="margin-right: 6px;"></i> Administrar Portadas de Juegos (Oculto)</span>
@@ -262,6 +278,7 @@
             </div>
         </div>
 
+        <!-- MENÚ PLEGABLE (OCULTO POR DEFECTO): PRECIOS Y ESTADO DE SERVIDORES -->
         <div class="accordion-card" id="pricesAccordionCard">
             <button type="button" class="accordion-toggle-btn" onclick="togglePreciosMenu()">
                 <span><i class="fa-solid fa-tags" style="margin-right: 6px;"></i> Precios y Estado de Servidores (Oculto)</span>
@@ -325,6 +342,7 @@
             </div>
         </div>
 
+        <!-- SECCIÓN 2: ANUNCIOS DEL CARRUSEL -->
         <section class="section-card">
             <div class="section-header" id="form-section-title">
                 <i class="fa-solid fa-circle-plus"></i>
@@ -361,6 +379,7 @@
             </form>
         </section>
 
+        <!-- Lista de Elementos Activos -->
         <section class="section-card">
             <div class="section-header">
                 <i class="fa-solid fa-list-check"></i>
@@ -540,12 +559,14 @@
                 }
             });
 
+            // Cargar portadas guardadas en los previews
             const savedImages = JSON.parse(localStorage.getItem('diamantes_game_covers')) || {};
             tempCovers = savedImages;
             if (savedImages.ff) document.getElementById('prev-ff').src = savedImages.ff;
             if (savedImages.bs) document.getElementById('prev-bs').src = savedImages.bs;
             if (savedImages.ml) document.getElementById('prev-ml').src = savedImages.ml;
 
+            // Lógica de anuncios del carrusel
             const form = document.getElementById("offer-form");
             const listContainer = document.getElementById("active-items-list");
             const editIndexInput = document.getElementById("edit-index");
