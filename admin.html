@@ -390,6 +390,8 @@
 
         const PRICES_STORAGE_KEY = 'diamantes_custom_prices';
         const STATUS_STORAGE_KEY = 'diamantes_server_status';
+        const USDT_COSTS_KEY = 'diamantes_usdt_costs';
+        const USDT_RATE_KEY = 'diamantes_usdt_rate';
 
         const DEFAULT_PRICES = {
             ff: {
@@ -417,6 +419,14 @@
             'ml-usa': ['56 Diamantes', '278 Diamantes', '571 Diamantes', '1192 Diamantes', '1788 Diamantes', '3005 Diamantes', '3606 Diamantes', '4810 Diamantes', '6012 Diamantes', 'Pase Semanal EE.UU']
         };
 
+        // En Free Fire se salta el índice 1 (220 Diamantes = combo manual 2x110)
+        const DEFAULT_USDT_COSTS = {
+            ff: { 0: 0.82, 2: 2.46, 3: 4.05, 4: 7.74, 5: 15.32, 6: 1.70, 7: 7.90 },
+            bs: { 0: 0.79, 1: 2.36, 2: 3.93, 3: 7.88, 4: 15.75, 5: 3.42, 6: 7.79, 7: 0.87, 8: 1.73 },
+            'ml-gen': { 0: 0.87, 1: 1.37, 2: 2.74, 3: 4.09, 4: 12.97, 5: 25.84, 6: 1.79 },
+            'ml-usa': {}
+        };
+
         const DEFAULT_STATUS = {
             ff: true,
             bs: true,
@@ -426,6 +436,16 @@
 
         let tempPrices = null;
         let tempStatus = null;
+        let tempUsdtCosts = null;
+        let tempUsdtRate = 300;
+        let usdtModuleMounted = false;
+
+        function ceil15Usdt(usdt) {
+            const val = Number(usdt);
+            if (!Number.isFinite(val) || val <= 0) return 0;
+            const cents = Math.round(val * 100);
+            return Math.ceil(cents * 1.15) / 100;
+        }
 
         function cargarVisitasAdmin() {
             try {
@@ -457,10 +477,14 @@
         function initPricesAndStatus() {
             try {
                 const savedPrices = JSON.parse(localStorage.getItem(PRICES_STORAGE_KEY));
-                tempPrices = Object.assign({}, DEFAULT_PRICES, savedPrices || {});
-                Object.keys(DEFAULT_PRICES).forEach(gameKey => {
-                    tempPrices[gameKey] = Object.assign({}, DEFAULT_PRICES[gameKey], tempPrices[gameKey] || {});
-                });
+                tempPrices = JSON.parse(JSON.stringify(DEFAULT_PRICES));
+                if (savedPrices && typeof savedPrices === 'object') {
+                    Object.keys(DEFAULT_PRICES).forEach(gameKey => {
+                        if (savedPrices[gameKey]) {
+                            tempPrices[gameKey] = Object.assign({}, DEFAULT_PRICES[gameKey], savedPrices[gameKey]);
+                        }
+                    });
+                }
             } catch (e) {
                 tempPrices = JSON.parse(JSON.stringify(DEFAULT_PRICES));
             }
@@ -472,8 +496,79 @@
                 tempStatus = Object.assign({}, DEFAULT_STATUS);
             }
 
+            try {
+                const savedCosts = JSON.parse(localStorage.getItem(USDT_COSTS_KEY));
+                tempUsdtCosts = JSON.parse(JSON.stringify(DEFAULT_USDT_COSTS));
+                if (savedCosts && typeof savedCosts === 'object') {
+                    Object.keys(savedCosts).forEach(g => {
+                        if (savedCosts[g] && !Array.isArray(savedCosts[g])) {
+                            tempUsdtCosts[g] = Object.assign({}, tempUsdtCosts[g] || {}, savedCosts[g]);
+                        }
+                    });
+                }
+            } catch (e) {
+                tempUsdtCosts = JSON.parse(JSON.stringify(DEFAULT_USDT_COSTS));
+            }
+
+            const savedRate = parseFloat(localStorage.getItem(USDT_RATE_KEY));
+            if (Number.isFinite(savedRate) && savedRate > 0) tempUsdtRate = savedRate;
+
+            mountUsdtBar();
             renderStatusButtons();
             renderPriceEditor();
+        }
+
+        function mountUsdtBar() {
+            if (usdtModuleMounted) return;
+            const pricesBody = document.querySelector('#pricesAccordionCard .accordion-body');
+            const editorList = document.getElementById('price-editor-list');
+            if (!pricesBody || !editorList) return;
+
+            const bar = document.createElement('div');
+            bar.style.cssText = 'display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end;margin-bottom:10px;';
+            bar.innerHTML = `
+                <div class="form-group" style="margin-bottom:0;">
+                    <label for="usdt-rate-input">Tasa USDT → CUP (para convertir a venta):</label>
+                    <input type="number" step="0.01" min="1" id="usdt-rate-input" class="form-control" value="${tempUsdtRate}">
+                </div>
+                <button type="button" class="btn-tool" id="btn-apply-usdt-15" style="padding:10px 12px;white-space:nowrap;">
+                    <i class="fa-solid fa-calculator"></i> +15% ceil
+                </button>
+            `;
+            pricesBody.insertBefore(bar, editorList);
+
+            document.getElementById('usdt-rate-input').addEventListener('input', (e) => {
+                const v = parseFloat(e.target.value);
+                if (Number.isFinite(v) && v > 0) {
+                    tempUsdtRate = v;
+                    localStorage.setItem(USDT_RATE_KEY, String(v));
+                }
+            });
+
+            document.getElementById('btn-apply-usdt-15').addEventListener('click', () => {
+                const game = document.getElementById('price-game-select').value;
+                const pay = document.getElementById('price-pay-select').value;
+                const labels = PRICE_LABELS[game] || [];
+                const costs = tempUsdtCosts[game] || {};
+
+                labels.forEach((_, idx) => {
+                    if (game === 'ff' && idx === 1) return;
+                    const cost = Number(costs[idx] || 0);
+                    if (cost > 0) {
+                        const ventaUsdt = ceil15Usdt(cost);
+                        tempPrices[game][pay][idx] = Math.ceil(ventaUsdt * tempUsdtRate);
+                    }
+                });
+
+                localStorage.setItem(USDT_COSTS_KEY, JSON.stringify(tempUsdtCosts));
+                renderPriceEditor();
+                const alertBox = document.getElementById('alertSuccess');
+                alertBox.innerText = '¡+15% (ceil) aplicado desde USDT! Revisa y guarda. ✅';
+                alertBox.style.display = 'block';
+                setTimeout(() => { alertBox.style.display = 'none'; }, 3000);
+            });
+
+            usdtModuleMounted = true;
         }
 
         function renderStatusButtons() {
@@ -498,14 +593,26 @@
             const labels = PRICE_LABELS[game] || [];
             const defaultList = DEFAULT_PRICES[game][pay] || [];
             const savedList = (tempPrices[game] && tempPrices[game][pay]) || defaultList;
+            const costs = tempUsdtCosts[game] || {};
 
             container.innerHTML = labels.map((label, idx) => {
                 const val = savedList[idx] !== undefined ? savedList[idx] : (defaultList[idx] ?? 0);
+                const isManualFfCombo = (game === 'ff' && idx === 1);
+                const usdtInputHtml = isManualFfCombo
+                    ? `<span style="font-size:0.7rem;color:var(--text-muted);margin-right:4px;">Manual</span>`
+                    : `<input type="number" step="0.01" min="0" placeholder="USDT" title="Costo base USDT"
+                              class="form-control" style="width:78px;padding:6px 8px;text-align:right;margin-right:6px;"
+                              value="${costs[idx] ?? ''}"
+                              onchange="if(!tempUsdtCosts['${game}'])tempUsdtCosts['${game}']={};tempUsdtCosts['${game}'][${idx}]=Math.max(0,parseFloat(this.value)||0);localStorage.setItem(USDT_COSTS_KEY,JSON.stringify(tempUsdtCosts));">`;
+
                 return `
                     <div class="admin-item" style="padding: 8px 12px; margin-bottom: 6px;">
                         <span style="font-size: 0.82rem; font-weight: 600;">${label}</span>
-                        <input type="number" min="0" class="form-control" style="width: 110px; padding: 6px 8px; text-align: right;"
-                               value="${val}" onchange="tempPrices['${game}']['${pay}'][${idx}] = Math.max(0, parseInt(this.value) || 0)">
+                        <div style="display:flex;align-items:center;">
+                            ${usdtInputHtml}
+                            <input type="number" min="0" title="Precio final CUP" class="form-control" style="width: 92px; padding: 6px 8px; text-align: right;"
+                                   value="${val}" onchange="tempPrices['${game}']['${pay}'][${idx}] = Math.max(0, parseInt(this.value) || 0)">
+                        </div>
                     </div>
                 `;
             }).join('');
@@ -514,6 +621,8 @@
         function guardarPreciosYEstado() {
             localStorage.setItem(PRICES_STORAGE_KEY, JSON.stringify(tempPrices));
             localStorage.setItem(STATUS_STORAGE_KEY, JSON.stringify(tempStatus));
+            localStorage.setItem(USDT_COSTS_KEY, JSON.stringify(tempUsdtCosts));
+            localStorage.setItem(USDT_RATE_KEY, String(tempUsdtRate));
             const alertBox = document.getElementById('alertSuccess');
             alertBox.innerText = '¡Precios y estado guardados con éxito! ✅';
             alertBox.style.display = 'block';
@@ -524,14 +633,16 @@
             if (!confirm('¿Restaurar precios y estados a los valores por defecto?')) return;
             tempPrices = JSON.parse(JSON.stringify(DEFAULT_PRICES));
             tempStatus = Object.assign({}, DEFAULT_STATUS);
+            tempUsdtCosts = JSON.parse(JSON.stringify(DEFAULT_USDT_COSTS));
             localStorage.setItem(PRICES_STORAGE_KEY, JSON.stringify(tempPrices));
             localStorage.setItem(STATUS_STORAGE_KEY, JSON.stringify(tempStatus));
+            localStorage.setItem(USDT_COSTS_KEY, JSON.stringify(tempUsdtCosts));
             renderStatusButtons();
             renderPriceEditor();
         }
 
         function exportarPreciosJSON() {
-            const payload = JSON.stringify({ prices: tempPrices, status: tempStatus }, null, 2);
+            const payload = JSON.stringify({ prices: tempPrices, status: tempStatus, usdtCosts: tempUsdtCosts, usdtRate: tempUsdtRate }, null, 2);
             if (navigator.clipboard) {
                 navigator.clipboard.writeText(payload).then(() => alert('JSON de precios y estado copiado.'));
             } else {
